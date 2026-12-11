@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Budget">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a84ff">
+<meta name="theme-color" content="#0a84ff" id="meta-theme">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Budget</title>
@@ -21,38 +21,90 @@
   --blue:#0a84ff;--green:#30c25f;--red:#ff453a;--orange:#ff9f0a;--purple:#bf5af2;--teal:#30b0c7;--pink:#ff6482;
   --field:rgba(120,120,140,.13);
   --accent:#0a84ff;--accent2:#64d2ff;--o1:#6aa8ff;--o2:#c78bff;
+  --orb1-op:.75;--orb2-op:.5;--glass-inset:rgba(255,255,255,.55);
 }
 @media (prefers-color-scheme:dark){
-  :root{
+  body[data-theme="verre"]{
     --bg1:#0b1226;--bg2:#1a0f2e;--bg3:#07211d;
     --ink:#f5f6fa;--ink2:rgba(245,246,250,.66);--ink3:rgba(245,246,250,.38);
     --glass:rgba(40,44,62,.48);--glass2:rgba(52,56,78,.74);
     --edge:rgba(255,255,255,.17);--edge2:rgba(255,255,255,.08);
     --shadow:0 14px 40px rgba(0,0,0,.42);
     --field:rgba(255,255,255,.1);
+    --orb1-op:.38;--orb2-op:.3;--glass-inset:rgba(255,255,255,.12);
   }
 }
-body[data-tab=home]{--accent:#0a84ff;--accent2:#64d2ff;--o1:#6aa8ff;--o2:#c78bff}
-body[data-tab=exp]{--accent:#bf5af2;--accent2:#ff6482;--o1:#d58bff;--o2:#ff8bb0}
-body[data-tab=plan]{--accent:#ff9f0a;--accent2:#ff6482;--o1:#ffc46a;--o2:#ff8f6a}
-body[data-tab=set]{--accent:#30c25f;--accent2:#30b0c7;--o1:#6affb0;--o2:#6ad0ff}
+
+/* Thème Verre (onglets dynamiques) */
+body[data-theme="verre"][data-tab="home"]{--accent:#0a84ff;--accent2:#64d2ff;--o1:#6aa8ff;--o2:#c78bff}
+body[data-theme="verre"][data-tab="exp"]{--accent:#bf5af2;--accent2:#ff6482;--o1:#d58bff;--o2:#ff8bb0}
+body[data-theme="verre"][data-tab="plan"]{--accent:#ff9f0a;--accent2:#ff6482;--o1:#ffc46a;--o2:#ff8f6a}
+body[data-theme="verre"][data-tab="set"]{--accent:#30c25f;--accent2:#30b0c7;--o1:#6affb0;--o2:#6ad0ff}
+
+/* Thème Océan : bleu et turquoise */
+body[data-theme="ocean"]{
+  --bg1:#dcf4ff;--bg2:#d6f9f6;--bg3:#e5f3ff;
+  --ink:#092230;--ink2:rgba(9,34,48,.66);--ink3:rgba(9,34,48,.4);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.84);
+  --edge:rgba(255,255,255,.85);--edge2:rgba(0,119,182,.09);
+  --shadow:0 10px 34px rgba(0,119,182,.14);
+  --field:rgba(0,119,182,.11);
+  --accent:#0077b6;--accent2:#00b4d8;--o1:#48cae4;--o2:#90e0ef;
+  --orb1-op:.7;--orb2-op:.55;--glass-inset:rgba(255,255,255,.65);
+}
+
+/* Thème Forêt : vert et naturel */
+body[data-theme="foret"]{
+  --bg1:#e4f3e8;--bg2:#eef6e4;--bg3:#dff0e6;
+  --ink:#13261b;--ink2:rgba(19,38,27,.66);--ink3:rgba(19,38,27,.4);
+  --glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.84);
+  --edge:rgba(255,255,255,.82);--edge2:rgba(45,106,79,.09);
+  --shadow:0 10px 34px rgba(45,106,79,.13);
+  --field:rgba(45,106,79,.11);
+  --accent:#2d6a4f;--accent2:#52b788;--o1:#74c69d;--o2:#b7e4c7;
+  --orb1-op:.72;--orb2-op:.55;--glass-inset:rgba(255,255,255,.65);
+}
+
+/* Thème Coucher de soleil : orange et rose */
+body[data-theme="sunset"]{
+  --bg1:#fff0e3;--bg2:#ffe4ec;--bg3:#fff4db;
+  --ink:#2b151c;--ink2:rgba(43,21,28,.65);--ink3:rgba(43,21,28,.4);
+  --glass:rgba(255,255,255,.64);--glass2:rgba(255,255,255,.85);
+  --edge:rgba(255,255,255,.85);--edge2:rgba(247,127,0,.09);
+  --shadow:0 10px 34px rgba(214,40,40,.12);
+  --field:rgba(230,57,70,.1);
+  --accent:#f77f00;--accent2:#ff5d8f;--o1:#ff9e5e;--o2:#ff8fab;
+  --orb1-op:.7;--orb2-op:.55;--glass-inset:rgba(255,255,255,.65);
+}
+
+/* Thème Nuit : sombre et élégant */
+body[data-theme="nuit"]{
+  --bg1:#090d16;--bg2:#121829;--bg3:#0b1320;
+  --ink:#f2f4f8;--ink2:rgba(242,244,248,.68);--ink3:rgba(242,244,248,.4);
+  --glass:rgba(26,32,48,.62);--glass2:rgba(34,42,62,.84);
+  --edge:rgba(255,255,255,.14);--edge2:rgba(255,255,255,.07);
+  --shadow:0 14px 40px rgba(0,0,0,.55);
+  --field:rgba(255,255,255,.09);
+  --accent:#60a5fa;--accent2:#818cf8;--o1:#1e3a8a;--o2:#312e81;
+  --orb1-op:.45;--orb2-op:.38;--glass-inset:rgba(255,255,255,.1);
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
   color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));
   background-attachment:fixed;-webkit-font-smoothing:antialiased;overscroll-behavior:none;
+  transition:background .4s,color .3s;
 }
-body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;transition:background .7s}
-body::before{width:320px;height:320px;background:var(--o1);top:-90px;left:-100px;opacity:.75}
-body::after{width:360px;height:360px;background:var(--o2);bottom:40px;right:-150px;opacity:.5}
-@media (prefers-color-scheme:dark){body::before{opacity:.38}body::after{opacity:.3}}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;transition:background .7s,opacity .5s}
+body::before{width:320px;height:320px;background:var(--o1);top:-90px;left:-100px;opacity:var(--orb1-op)}
+body::after{width:360px;height:360px;background:var(--o2);bottom:40px;right:-150px;opacity:var(--orb2-op)}
 #app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
 .glass{
   background:var(--glass);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
-  border:1px solid var(--edge);border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.55);
+  border:1px solid var(--edge);border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-inset);
 }
-@media (prefers-color-scheme:dark){.glass{box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12)}}
 /* teintes colorées */
 .t-blue{background-image:linear-gradient(150deg,rgba(10,132,255,.24),rgba(10,132,255,.03) 70%)}
 .t-green{background-image:linear-gradient(150deg,rgba(48,194,95,.26),rgba(48,194,95,.03) 70%)}
@@ -131,17 +183,23 @@ h1{font-size:34px;letter-spacing:-.8px;margin:0;font-weight:700}
 .btn:active{transform:scale(.98);opacity:.9}
 .btn.sec2{background:var(--field);color:var(--ink);box-shadow:none}
 .btn.danger{background:rgba(255,69,58,.14);color:var(--red);box-shadow:none}
-.banner{display:flex;align-items:center;gap:12px;padding:13px 16px;margin-bottom:14px;cursor:pointer}
-.banner b{display:block;font-size:15px}.banner span{font-size:13px;color:var(--ink2)}
-.banner .ti{width:36px;height:36px;font-size:18px;border-radius:12px;flex:none}
+/* sélecteur de thèmes */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px}
+.tcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:var(--field);color:var(--ink);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;transition:.2s}
+.tcard.on{border-color:var(--accent);background:var(--glass2);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.tcard .dot{width:32px;height:32px;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.6)}
+/* écran de connexion */
+.auth-wrap{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
+.auth-card{padding:26px 22px}
+.auth-logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15)}
 /* tab bar */
 nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;justify-content:center;pointer-events:none;z-index:20}
 nav .bar2{pointer-events:auto;display:flex;gap:2px;padding:6px;border-radius:999px;width:min(92vw,420px);
   background:var(--glass);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
-  border:1px solid var(--edge);box-shadow:0 14px 40px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.5)}
+  border:1px solid var(--edge);box-shadow:0 14px 40px rgba(0,0,0,.18),inset 0 1px 0 var(--glass-inset)}
 nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 2px 7px;font:inherit;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600}
 nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 10px rgba(0,0,0,.08)}
+nav button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1px 0 var(--glass-inset),0 2px 10px rgba(0,0,0,.08)}
 /* sheet */
 #ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:center}
 #ov.open{opacity:1;pointer-events:auto}
@@ -161,17 +219,31 @@ nav button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1p
 #toast.show{transform:translate(-50%,0)}
 </style>
 </head>
-<body data-tab="home">
+<body data-tab="home" data-theme="verre">
 <div id="app"></div>
-<nav><div class="bar2" id="tabs"></div></nav>
+<nav id="nav" style="display:none"><div class="bar2" id="tabs"></div></nav>
 <div id="ov"><div id="sheet"></div></div>
 <div id="toast" class="glass"></div>
-<input type="file" id="file" accept="application/json,.json" hidden>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-const KEY='budget-glass-v1',META='budget-glass-meta',FN='Budget-sauvegarde.json';
+/* =========================================================================
+   CONFIGURATION SUPABASE
+   Renseigne ci-dessous l'URL de ton projet et ta clé publique (anon / publishable).
+   Ne jamais mettre la clé service_role ici.
+   ========================================================================= */
+const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
+
+const THEMES = {
+  verre:  { name:'Verre',             grad:'linear-gradient(135deg,#64d2ff,#0a84ff)', meta:'#0a84ff' },
+  ocean:  { name:'Océan',             grad:'linear-gradient(135deg,#00b4d8,#0077b6)', meta:'#0077b6' },
+  foret:  { name:'Forêt',             grad:'linear-gradient(135deg,#52b788,#2d6a4f)', meta:'#2d6a4f' },
+  sunset: { name:'Coucher de soleil', grad:'linear-gradient(135deg,#ff5d8f,#f77f00)', meta:'#f77f00' },
+  nuit:   { name:'Nuit',              grad:'linear-gradient(135deg,#312e81,#0f172a)', meta:'#090d16' }
+};
+
 const CATS={
   logement:['Logement','🏠','#5e8bff'],
   alimentation:['Alimentation','🛒','#30c25f'],
@@ -183,170 +255,162 @@ const CATS={
   epargne:['Épargne','🏦','#30b0c7'],
   autre:['Autre','✨','#8e8e93']
 };
-const def=()=>({settings:{base:300000,cur:'FCFA'},incomes:{},fixed:[],expenses:[],plans:[]});
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){const b=def();return{settings:Object.assign(b.settings,d.settings||{}),incomes:d.incomes||{},fixed:d.fixed||[],expenses:d.expenses||[],plans:d.plans||[]}}}catch(e){}return def()}
-let S=load();
-const CLOUD_CFG='budget-cloud-config-v1';
-let cloudCfg={};try{cloudCfg=JSON.parse(localStorage.getItem(CLOUD_CFG))||{}}catch(e){}
-let cloudClient=null,cloudUser=null,cloudReady=false,cloudTimer=null,cloudBusy=false,cloudQueued=false;
-let cloudStatus='Cloud non configuré',cloudSubscription=null;
-let meta={};try{meta=JSON.parse(localStorage.getItem(META))||{}}catch(e){}
-const saveMeta=()=>{try{localStorage.setItem(META,JSON.stringify(meta))}catch(e){}};
 
-/* ---------- fichier de sauvegarde lié (Chrome / Android / ordinateur) ---------- */
-const hasPicker='showSaveFilePicker' in window;
-let fh=null,autoT=null;
-const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('budget-glass',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
-async function hGet(){try{const db=await idb();return await new Promise(res=>{const q=db.transaction('h').objectStore('h').get('file');q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}}
-async function hSet(h){try{const db=await idb();const tx=db.transaction('h','readwrite');h?tx.objectStore('h').put(h,'file'):tx.objectStore('h').delete('file')}catch(e){}}
-async function writeTo(h,ask){
-  try{
-    let p=await h.queryPermission({mode:'readwrite'});
-    if(p!=='granted'&&ask)p=await h.requestPermission({mode:'readwrite'});
-    if(p!=='granted'){meta.stale=true;saveMeta();return false}
-    const w=await h.createWritable();await w.write(JSON.stringify(S,null,2));await w.close();
-    meta.last=Date.now();meta.stale=false;saveMeta();return true;
-  }catch(e){return false}
-}
-function scheduleAuto(){
-  if(!fh)return;clearTimeout(autoT);
-  autoT=setTimeout(()=>writeTo(fh,false).then(()=>{if(ui.tab==='set')render()}),900);
-}
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-  scheduleAuto();
-  scheduleCloudSave();
-}
+const def=()=>({settings:{base:300000,cur:'FCFA',theme:'verre'},incomes:{},fixed:[],expenses:[],plans:[]});
+let S=def();
 
-/* ---------- synchronisation cloud Supabase ---------- */
-function cloudConfigured(){return !!(cloudCfg.url&&cloudCfg.key&&window.supabase)}
-function makeCloudClient(){
-  if(!cloudConfigured()){cloudClient=null;cloudStatus='Cloud non configuré';return false}
-  try{
-    if(cloudSubscription){cloudSubscription.unsubscribe();cloudSubscription=null}
-    cloudClient=window.supabase.createClient(cloudCfg.url,cloudCfg.key);
-    const {data}=cloudClient.auth.onAuthStateChange((event,session)=>{
-      setTimeout(()=>handleCloudSession(session),0);
-    });
-    cloudSubscription=data.subscription;
-    cloudStatus='Connexion au service prête';
-    return true;
-  }catch(e){cloudClient=null;cloudStatus='Configuration invalide';return false}
-}
-function cleanCloudState(d){
+function cleanState(d){
   const b=def();
+  const st=Object.assign(b.settings,d&&d.settings||{});
+  if(!THEMES[st.theme])st.theme='verre';
   return {
-    settings:Object.assign(b.settings,d&&d.settings||{}),
+    settings:st,
     incomes:d&&d.incomes||{},
     fixed:Array.isArray(d&&d.fixed)?d.fixed:[],
     expenses:Array.isArray(d&&d.expenses)?d.expenses:[],
     plans:Array.isArray(d&&d.plans)?d.plans:[]
   };
 }
-async function pullCloud(){
-  if(!cloudClient||!cloudUser)return false;
-  cloudReady=false;cloudStatus='Chargement du budget cloud…';
+
+function applyTheme(t){
+  const key=THEMES[t]?t:'verre';
+  document.body.dataset.theme=key;
+  const meta=document.getElementById('meta-theme');
+  if(meta)meta.setAttribute('content',THEMES[key].meta);
+}
+
+/* ---------- Client et synchronisation Supabase (100 % Cloud) ---------- */
+let supabaseClient=null;
+let currentUser=null;
+let cloudReady=false;
+let cloudLoading=true;
+let cloudStatus='Initialisation…';
+let syncTimer=null,syncBusy=false,syncQueued=false;
+
+function initSupabase(){
+  if(!window.supabase || !SUPABASE_URL.startsWith('https://') || SUPABASE_URL.includes('VOTRE-PROJET')){
+    cloudStatus='Configure SUPABASE_URL et SUPABASE_ANON_KEY dans index.html';
+    cloudLoading=false;
+    render();
+    return;
+  }
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+    setTimeout(()=>handleSession(session),0);
+  });
+  supabaseClient.auth.getSession().then(({data,error})=>{
+    if(error){
+      cloudStatus='Erreur de session : '+error.message;
+      cloudLoading=false;
+      render();
+      return;
+    }
+    handleSession(data.session);
+  });
+}
+
+async function handleSession(session){
+  currentUser=session&&session.user?session.user:null;
+  cloudReady=false;
+  if(!currentUser){
+    S=def();
+    applyTheme('verre');
+    cloudLoading=false;
+    cloudStatus='Déconnecté';
+    render();
+    return;
+  }
+  cloudLoading=true;
+  cloudStatus='Chargement depuis Supabase…';
+  render();
+  await loadFromSupabase();
+}
+
+async function loadFromSupabase(){
+  if(!supabaseClient||!currentUser)return;
   try{
-    const {data,error}=await cloudClient.from('budget_data').select('state').eq('user_id',cloudUser.id).maybeSingle();
+    const {data,error}=await supabaseClient
+      .from('budget_data')
+      .select('state')
+      .eq('user_id',currentUser.id)
+      .maybeSingle();
     if(error)throw error;
     if(data&&data.state){
-      S=cleanCloudState(data.state);
-      localStorage.setItem(KEY,JSON.stringify(S));
-      cloudStatus='Budget chargé depuis le cloud ✓';
+      S=cleanState(data.state);
+      cloudStatus='Synchronisé ✓';
     }else{
-      const {error:upError}=await cloudClient.from('budget_data').upsert({
-        user_id:cloudUser.id,state:S,updated_at:new Date().toISOString()
-      },{onConflict:'user_id'});
+      S=def();
+      const {error:upError}=await supabaseClient
+        .from('budget_data')
+        .upsert({
+          user_id:currentUser.id,
+          state:S,
+          updated_at:new Date().toISOString()
+        },{onConflict:'user_id'});
       if(upError)throw upError;
-      cloudStatus='Premier budget créé dans le cloud ✓';
+      cloudStatus='Espace initialisé ✓';
     }
+    applyTheme(S.settings.theme);
     cloudReady=true;
-    render();
-    return true;
   }catch(e){
-    cloudStatus='Erreur cloud : '+(e.message||'vérifie la configuration SQL');
+    cloudStatus='Erreur de chargement : '+(e.message||'vérifie ta connexion');
     toast(cloudStatus);
-    render();
-    return false;
-  }
-}
-async function handleCloudSession(session){
-  cloudUser=session&&session.user?session.user:null;
-  cloudReady=false;
-  if(cloudUser){
-    cloudStatus='Connecté : '+cloudUser.email;
-    await pullCloud();
-  }else{
-    cloudStatus=cloudClient?'Non connecté':'Cloud non configuré';
+  }finally{
+    cloudLoading=false;
     render();
   }
 }
-function scheduleCloudSave(){
-  if(!cloudReady||!cloudClient||!cloudUser)return;
-  clearTimeout(cloudTimer);
-  cloudTimer=setTimeout(pushCloud,850);
+
+function save(){
+  applyTheme(S.settings.theme);
+  if(!cloudReady||!supabaseClient||!currentUser)return;
+  cloudStatus='Synchronisation…';
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(pushToSupabase,600);
 }
-async function pushCloud(){
-  if(!cloudReady||!cloudClient||!cloudUser)return;
-  if(cloudBusy){cloudQueued=true;return}
-  cloudBusy=true;cloudQueued=false;
+
+async function pushToSupabase(){
+  if(!cloudReady||!supabaseClient||!currentUser)return;
+  if(syncBusy){syncQueued=true;return}
+  syncBusy=true;syncQueued=false;
   try{
-    const {error}=await cloudClient.from('budget_data').upsert({
-      user_id:cloudUser.id,state:S,updated_at:new Date().toISOString()
-    },{onConflict:'user_id'});
+    const {error}=await supabaseClient
+      .from('budget_data')
+      .upsert({
+        user_id:currentUser.id,
+        state:S,
+        updated_at:new Date().toISOString()
+      },{onConflict:'user_id'});
     if(error)throw error;
     cloudStatus='Synchronisé ✓';
   }catch(e){
-    cloudStatus='Synchronisation impossible : '+(e.message||'erreur réseau');
-    toast('Cloud : synchronisation impossible');
+    cloudStatus='Erreur de synchronisation : '+(e.message||'réseau');
+    toast('Synchronisation impossible');
   }finally{
-    cloudBusy=false;
-    if(cloudQueued){cloudQueued=false;scheduleCloudSave()}
+    syncBusy=false;
+    if(syncQueued){syncQueued=false;save()}
     if(ui.tab==='set')render();
   }
 }
-async function configureCloud(){
-  const url=(document.getElementById('cloud_url')?.value||'').trim().replace(/\/$/,'');
-  const key=(document.getElementById('cloud_key')?.value||'').trim();
-  if(!/^https:\/\/[a-z0-9.-]+$/i.test(url)||!key){toast('URL ou clé Supabase invalide');return}
-  cloudCfg={url,key};
-  try{localStorage.setItem(CLOUD_CFG,JSON.stringify(cloudCfg))}catch(e){}
-  if(!makeCloudClient()){toast('Impossible de configurer Supabase');return}
-  cloudStatus='Configuration enregistrée';
-  const {data,error}=await cloudClient.auth.getSession();
-  if(error){cloudStatus='Erreur : '+error.message;toast(cloudStatus);render();return}
-  await handleCloudSession(data.session);
-  toast('Configuration cloud enregistrée ✓');
-}
-async function cloudSignIn(){
-  const email=(document.getElementById('cloud_email')?.value||'').trim();
-  const password=document.getElementById('cloud_password')?.value||'';
-  if(!cloudClient){toast('Enregistre d’abord les paramètres Supabase');return}
+
+async function signIn(){
+  const email=(document.getElementById('auth_email')?.value||'').trim();
+  const password=document.getElementById('auth_password')?.value||'';
+  if(!supabaseClient){toast('Configuration Supabase manquante dans le code');return}
   if(!email||!password){toast('Saisis ton e-mail et ton mot de passe');return}
-  const {error}=await cloudClient.auth.signInWithPassword({email,password});
-  if(error)toast('Connexion : '+error.message);
-  else toast('Connexion réussie ✓');
-}
-async function cloudSignUp(){
-  const email=(document.getElementById('cloud_email')?.value||'').trim();
-  const password=document.getElementById('cloud_password')?.value||'';
-  if(!cloudClient){toast('Enregistre d’abord les paramètres Supabase');return}
-  if(!email||password.length<6){toast('Saisis un e-mail et un mot de passe de 6 caractères minimum');return}
-  const {data,error}=await cloudClient.auth.signUp({email,password});
-  if(error){toast('Inscription : '+error.message);return}
-  if(data.session)await handleCloudSession(data.session);
-  else toast('Compte créé. Vérifie ton e-mail pour confirmer l’inscription.');
-}
-async function cloudSignOut(){
-  if(!cloudClient)return;
-  const {error}=await cloudClient.auth.signOut({scope:'local'});
-  if(error)toast('Déconnexion : '+error.message);
-}
-async function cloudManualSync(){
-  if(!cloudUser){toast('Connecte-toi pour synchroniser');return}
-  if(confirm('Recharger le budget depuis le cloud ? Les données locales de cet appareil seront remplacées.')){
-    await pullCloud();
+  cloudLoading=true;render();
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error){
+    cloudLoading=false;
+    toast('Connexion refusée : '+error.message);
+    render();
   }
+}
+
+async function signOut(){
+  if(!supabaseClient)return;
+  const {error}=await supabaseClient.auth.signOut({scope:'local'});
+  if(error)toast('Erreur : '+error.message);
 }
 
 /* ---------- utilitaires ---------- */
@@ -364,7 +428,7 @@ const fmt=n=>(Math.round(n)).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'
 const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?0:n};
 const greet=()=>{const h=new Date().getHours();return h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'};
 let toastT;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2400)}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 
 const ui={tab:'home',month:thisM(),pmonth:addM(thisM(),1),es:'p'};
 
@@ -395,17 +459,31 @@ function gauge(ratio){
   return `<svg viewBox="0 0 300 165" aria-hidden="true">${out}</svg>`;
 }
 
-/* ---------- vues ---------- */
+/* ---------- vue connexion ---------- */
+function viewLogin(){
+  return `
+  <div class="auth-wrap">
+    <div class="glass auth-card t-blue">
+      <div class="auth-logo">💳</div>
+      <h1 style="text-align:center;font-size:28px;margin-bottom:6px">Budget Cloud</h1>
+      <div class="sub" style="text-align:center;margin-bottom:22px">Connecte-toi pour accéder à tes données synchronisées</div>
+      ${cloudLoading?'<div class="empty">Chargement en cours…</div>':`
+        <form id="login_form">
+          <div class="f"><label>Adresse e-mail</label><input id="auth_email" type="email" autocomplete="email" placeholder="ton.email@exemple.com" required></div>
+          <div class="f"><label>Mot de passe</label><input id="auth_password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+          <button class="btn" type="submit">Se connecter</button>
+        </form>
+        <div class="note" style="text-align:center;margin-top:14px">${esc(cloudStatus)}</div>
+      `}
+    </div>
+  </div>`;
+}
+
+/* ---------- vues principales ---------- */
 const catIco=c=>{const k=CATS[c]||CATS.autre;return `<div class="ico" style="background:${k[2]}2b">${k[1]}</div>`};
 const monthSwitch=(m,p,n)=>`<div class="glass mswitch"><button class="round" data-a="${p}">‹</button><b>${mlabel(m)}</b><button class="round" data-a="${n}">›</button></div>`;
 const tileHead=(ico,bg,label)=>`<div class="th"><span class="ti" style="background:${bg}">${ico}</span><span class="lbl">${label}</span></div>`;
 const expRow=e=>`<div class="item" data-a="editExp" data-id="${e.id}">${catIco(e.cat)}<div class="mid"><b>${esc(e.name)}</b><span>${(CATS[e.cat]||CATS.autre)[0]} · ${e.date.slice(8)}/${e.date.slice(5,7)}</span></div><div class="amt out">−${fmt(e.amount)}</div></div>`;
-
-function needsBackup(){
-  if(!(S.expenses.length||S.fixed.length||S.plans.length))return false;
-  if(fh&&!meta.stale)return false;
-  return !meta.last||Date.now()-meta.last>7*864e5;
-}
 
 function viewHome(){
   const m=ui.month,s=stats(m);
@@ -431,10 +509,8 @@ function viewHome(){
   const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{const k=CATS[c]||CATS.autre;
     return `<div class="cat"><div class="t"><span>${k[1]} ${k[0]}</span><span>${fmt(v)}</span></div><div class="b"><i style="width:${v/tot*100}%;background:${k[2]}"></i></div></div>`}).join('');
   const recent=expFor(m).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(expRow).join('');
-  const banner=needsBackup()?`<div class="glass banner t-orange" data-a="bk"><span class="ti" style="background:rgba(255,159,10,.25)">💾</span><div><b>Pense à sauvegarder</b><span>${meta.last?'Dernière sauvegarde il y a plus d’une semaine':'Aucune sauvegarde pour l’instant'}</span></div></div>`:'';
   return `
   <header class="top"><div><h1>${greet()} 👋</h1><div class="sub">${cap(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</div></div><button class="round fill" data-a="addExp">+</button></header>
-  ${banner}
   ${monthSwitch(m,'mprev','mnext')}
   <div class="glass hero t-blue">
     <div class="mood">${mood}</div>
@@ -502,58 +578,44 @@ function viewPlan(){
 }
 
 function viewSet(){
-  const last=meta.last?cap(new Date(meta.last).toLocaleString('fr-FR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})):'Jamais';
-  let bk;
-  if(hasPicker){
-    bk=fh?`<div class="stat">${meta.stale?'🟠 Autorisation à renouveler':'🟢 Sauvegarde automatique active'}</div>
-      <div class="note">Fichier lié : <b>${esc(fh.name||FN)}</b>. Chaque modification y est enregistrée.</div>
-      <button class="btn" data-a="bk">${meta.stale?'Renouveler l’autorisation':'Sauvegarder maintenant'}</button>
-      <button class="btn sec2" data-a="bkChoose">Changer de fichier</button>
-      <button class="btn sec2" data-a="bkStop">Délier le fichier</button>`
-    :`<div class="note">Choisissez l’endroit et le nom du fichier : l’application y écrira automatiquement vos données à chaque modification.</div>
-      <button class="btn" data-a="bkChoose">Choisir le fichier de sauvegarde</button>`;
-  }else{
-    bk=`<div class="note">Une feuille de partage s’ouvre : choisissez « Enregistrer dans Fichiers », puis le dossier de votre choix (iCloud Drive, Sur mon iPhone…). En gardant le même nom, Fichiers propose de remplacer l’ancienne sauvegarde.</div>
-      <button class="btn" data-a="bk">Sauvegarder dans Fichiers</button>`;
-  }
-  const cloudPanel=`
-  <div class="sec">Synchronisation cloud</div>
-  <div class="glass t-blue" style="padding:16px">
-    <div class="stat">☁️ ${esc(cloudStatus)}</div>
-    <div class="note" style="margin:6px 0 12px">Les données sont conservées sur ton appareil et synchronisées dans ton espace Supabase lorsque tu es connecté.</div>
-    <div class="f"><label>URL du projet Supabase</label><input id="cloud_url" type="url" autocomplete="off" placeholder="https://xxxx.supabase.co" value="${esc(cloudCfg.url||'')}"></div>
-    <div class="f"><label>Clé publishable (ou anon public)</label><input id="cloud_key" type="password" autocomplete="off" placeholder="sb_publishable_… ou clé anon" value="${esc(cloudCfg.key||'')}"></div>
-    <button class="btn" data-a="cloudConfig">Enregistrer la configuration</button>
-    ${cloudUser?`
-      <div class="note" style="margin-top:12px">Compte : <b>${esc(cloudUser.email||'connecté')}</b></div>
-      <button class="btn sec2" data-a="cloudSync">Recharger depuis le cloud</button>
-      <button class="btn danger" data-a="cloudLogout">Se déconnecter</button>
-    `:`
-      <div class="f" style="margin-top:14px"><label>Adresse e-mail</label><input id="cloud_email" type="email" autocomplete="email" placeholder="toi@exemple.com"></div>
-      <div class="f"><label>Mot de passe</label><input id="cloud_password" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></div>
-      <button class="btn" data-a="cloudLogin">Se connecter</button>
-      <button class="btn sec2" data-a="cloudSignup">Créer mon compte</button>
-    `}
-    <div class="note" style="margin-top:10px">Utilise le même compte sur chaque appareil. La synchronisation automatique démarre après la connexion.</div>
-  </div>`;
+  const curTheme=S.settings.theme||'verre';
+  const themeCards=Object.entries(THEMES).map(([k,t])=>`
+    <button type="button" class="tcard ${curTheme===k?'on':''}" data-a="setTheme" data-v="${k}">
+      <span class="dot" style="background:${t.grad}"></span>
+      <span>${t.name}</span>
+    </button>
+  `).join('');
+
   return `
-  <header class="top"><div><h1>Réglages</h1><div class="sub">Revenu, données, sauvegarde</div></div></header>
-  ${cloudPanel}
+  <header class="top"><div><h1>Réglages</h1><div class="sub">Apparence, revenu et compte</div></div></header>
+
+  <div class="sec">Apparence</div>
+  <div class="glass t-purple" style="padding:16px">
+    ${tileHead('🎨','rgba(191,90,242,.25)','Thème de l’application')}
+    <div class="themes">${themeCards}</div>
+    <div class="note" style="margin-top:10px">Le thème choisi est synchronisé automatiquement sur tous tes appareils.</div>
+  </div>
+
+  <div class="sec">Revenu</div>
   <div class="glass t-green" style="padding:16px 16px 6px">
-    ${tileHead('💼','rgba(48,194,95,.25)','Revenu')}
+    ${tileHead('💼','rgba(48,194,95,.25)','Paramètres financiers')}
     <div class="f" style="margin-top:12px"><label>Revenu mensuel de base</label><input id="s_base" inputmode="decimal" value="${S.settings.base}"></div>
     <div class="f"><label>Devise</label><input id="s_cur" value="${esc(S.settings.cur)}" maxlength="6"></div>
     <div class="note" style="margin-bottom:10px">Le revenu de base sert à planifier. Pour un mois précis, touchez « Revenu » dans l’aperçu pour saisir le salaire réel.</div>
   </div>
-  <div class="sec">Sauvegarde</div>
+
+  <div class="sec">Synchronisation Supabase</div>
   <div class="glass t-blue" style="padding:16px">
-    <div class="stat">💾 Dernière sauvegarde : ${last}</div>
-    ${bk}
-    <button class="btn sec2" data-a="import">Restaurer depuis un fichier</button>
-    <button class="btn danger" data-a="reset">Tout effacer</button>
+    <div class="stat">☁️ ${esc(cloudStatus)}</div>
+    <div class="note" style="margin:4px 0 12px">Compte connecté : <b>${esc(currentUser?.email||'')}</b><br>Tes données sont enregistrées exclusivement dans le cloud.</div>
+    <button class="btn sec2" data-a="cloudRefresh">Actualiser depuis le cloud</button>
+    <button class="btn danger" data-a="logout">Se déconnecter</button>
   </div>
-  <div class="sec">Installer</div>
-  <div class="glass t-purple" style="padding:14px 16px"><div class="note">Dans Safari : bouton Partager → « Sur l’écran d’accueil » pour l’utiliser comme une vraie application, en plein écran.</div></div>`;
+
+  <div class="sec">Zone de danger</div>
+  <div class="glass" style="padding:16px">
+    <button class="btn danger" style="margin-top:0" data-a="reset">Réinitialiser toutes les données</button>
+  </div>`;
 }
 
 /* ---------- rendu ---------- */
@@ -564,13 +626,24 @@ const ICONS={
   set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
 const TABS=[['home','Aperçu'],['exp','Dépenses'],['plan','Plan'],['set','Réglages']];
+
 function render(){
+  const nav=document.getElementById('nav');
+  if(!currentUser || !cloudReady){
+    nav.style.display='none';
+    document.getElementById('app').innerHTML=viewLogin();
+    const lf=document.getElementById('login_form');
+    if(lf)lf.onsubmit=e=>{e.preventDefault();signIn()};
+    return;
+  }
+  nav.style.display='flex';
   document.body.dataset.tab=ui.tab;
+  applyTheme(S.settings.theme);
   document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('');
   document.getElementById('app').innerHTML={home:viewHome,exp:viewExp,plan:viewPlan,set:viewSet}[ui.tab]();
   if(ui.tab==='set'){
-    document.getElementById('s_base').onchange=e=>{S.settings.base=num(e.target.value);save()};
-    document.getElementById('s_cur').onchange=e=>{S.settings.cur=e.target.value.trim()||'FCFA';save()};
+    document.getElementById('s_base').onchange=e=>{S.settings.base=num(e.target.value);save();render()};
+    document.getElementById('s_cur').onchange=e=>{S.settings.cur=e.target.value.trim()||'FCFA';save();render()};
   }
 }
 
@@ -641,37 +714,6 @@ function sIncome(m){
   S.incomes[m]!=null?{label:'Revenir au revenu de base',fn:()=>{delete S.incomes[m]}}:null);
 }
 
-/* ---------- sauvegarde ---------- */
-const pickOpts={suggestedName:FN,types:[{description:'Sauvegarde Budget',accept:{'application/json':['.json']}}]};
-async function chooseFile(){
-  try{
-    const h=await window.showSaveFilePicker(pickOpts);
-    fh=h;await hSet(h);
-    const ok=await writeTo(h,true);
-    toast(ok?'Fichier lié et sauvegardé ✓':'Écriture impossible');
-  }catch(e){}
-  render();
-}
-async function backupNow(){
-  if(hasPicker){
-    if(!fh)return chooseFile();
-    const ok=await writeTo(fh,true);
-    toast(ok?'Sauvegarde enregistrée ✓':'Écriture impossible, changez de fichier');
-    return render();
-  }
-  const json=JSON.stringify(S,null,2);
-  let file=null;try{file=new File([json],FN,{type:'application/json'})}catch(e){}
-  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-    try{await navigator.share({files:[file],title:'Sauvegarde Budget'});meta.last=Date.now();saveMeta();toast('Sauvegarde envoyée ✓')}
-    catch(e){if(e&&e.name==='AbortError')return}
-  }else{
-    const u=URL.createObjectURL(new Blob([json],{type:'application/json'})),l=document.createElement('a');
-    l.href=u;l.download=FN;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
-    meta.last=Date.now();saveMeta();toast('Fichier téléchargé ✓');
-  }
-  render();
-}
-
 /* ---------- actions ---------- */
 const find=(arr,id)=>arr.find(x=>x.id===id);
 document.addEventListener('click',e=>{
@@ -696,32 +738,14 @@ document.addEventListener('click',e=>{
     case 'pay':{e.stopPropagation();const p=find(S.plans,id);const d=p.month===thisM()?today():p.month+'-01';
       const ex={id:uid(),amount:p.amount,name:p.name,date:d,cat:p.cat};S.expenses.push(ex);p.done=true;p.expId=ex.id;save();render();break}
     case 'undo':{e.stopPropagation();const p=find(S.plans,id);S.expenses=S.expenses.filter(x=>x.id!==p.expId);p.done=false;delete p.expId;save();render();break}
-    case 'cloudConfig':configureCloud();break;
-    case 'cloudLogin':cloudSignIn();break;
-    case 'cloudSignup':cloudSignUp();break;
-    case 'cloudLogout':cloudSignOut();break;
-    case 'cloudSync':cloudManualSync();break;
-    case 'bk':backupNow();break;
-    case 'bkChoose':chooseFile();break;
-    case 'bkStop':fh=null;hSet(null);meta.stale=false;saveMeta();toast('Fichier délié');render();break;
-    case 'import':document.getElementById('file').click();break;
-    case 'reset':if(confirm('Effacer toutes les données ? Cette action est définitive.')){S=def();save();render()}break;
+    case 'setTheme':if(THEMES[v]){S.settings.theme=v;save();render();toast('Thème « '+THEMES[v].name+' » activé')}break;
+    case 'cloudRefresh':loadFromSupabase().then(()=>toast('Données actualisées ✓'));break;
+    case 'logout':signOut();break;
+    case 'reset':if(confirm('Réinitialiser toutes les données dans le cloud ? Cette action est définitive.')){const curTheme=S.settings.theme;S=def();S.settings.theme=curTheme;save();render();toast('Données réinitialisées')}break;
   }
 });
-document.getElementById('file').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.settings)throw 0;localStorage.setItem(KEY,JSON.stringify(d));S=load();scheduleAuto();scheduleCloudSave();render();toast('Sauvegarde restaurée ✓')}catch(x){toast('Fichier invalide')}};
-  r.readAsText(f);e.target.value='';
-});
 
-render();
-if(hasPicker)hGet().then(h=>{if(h){fh=h;render()}});
-if(cloudConfigured()&&makeCloudClient()){
-  cloudClient.auth.getSession().then(({data,error})=>{
-    if(error){cloudStatus='Erreur de session : '+error.message;render();return}
-    handleCloudSession(data.session);
-  });
-}
+initSupabase();
 })();
 </script>
 </body>
