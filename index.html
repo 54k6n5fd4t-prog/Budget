@@ -168,6 +168,7 @@ nav button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1p
 <div id="toast" class="glass"></div>
 <input type="file" id="file" accept="application/json,.json" hidden>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 const KEY='budget-glass-v1',META='budget-glass-meta',FN='Budget-sauvegarde.json';
@@ -185,6 +186,10 @@ const CATS={
 const def=()=>({settings:{base:300000,cur:'FCFA'},incomes:{},fixed:[],expenses:[],plans:[]});
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){const b=def();return{settings:Object.assign(b.settings,d.settings||{}),incomes:d.incomes||{},fixed:d.fixed||[],expenses:d.expenses||[],plans:d.plans||[]}}}catch(e){}return def()}
 let S=load();
+const CLOUD_CFG='budget-cloud-config-v1';
+let cloudCfg={};try{cloudCfg=JSON.parse(localStorage.getItem(CLOUD_CFG))||{}}catch(e){}
+let cloudClient=null,cloudUser=null,cloudReady=false,cloudTimer=null,cloudBusy=false,cloudQueued=false;
+let cloudStatus='Cloud non configuré',cloudSubscription=null;
 let meta={};try{meta=JSON.parse(localStorage.getItem(META))||{}}catch(e){}
 const saveMeta=()=>{try{localStorage.setItem(META,JSON.stringify(meta))}catch(e){}};
 
@@ -207,7 +212,142 @@ function scheduleAuto(){
   if(!fh)return;clearTimeout(autoT);
   autoT=setTimeout(()=>writeTo(fh,false).then(()=>{if(ui.tab==='set')render()}),900);
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}scheduleAuto()}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  scheduleAuto();
+  scheduleCloudSave();
+}
+
+/* ---------- synchronisation cloud Supabase ---------- */
+function cloudConfigured(){return !!(cloudCfg.url&&cloudCfg.key&&window.supabase)}
+function makeCloudClient(){
+  if(!cloudConfigured()){cloudClient=null;cloudStatus='Cloud non configuré';return false}
+  try{
+    if(cloudSubscription){cloudSubscription.unsubscribe();cloudSubscription=null}
+    cloudClient=window.supabase.createClient(cloudCfg.url,cloudCfg.key);
+    const {data}=cloudClient.auth.onAuthStateChange((event,session)=>{
+      setTimeout(()=>handleCloudSession(session),0);
+    });
+    cloudSubscription=data.subscription;
+    cloudStatus='Connexion au service prête';
+    return true;
+  }catch(e){cloudClient=null;cloudStatus='Configuration invalide';return false}
+}
+function cleanCloudState(d){
+  const b=def();
+  return {
+    settings:Object.assign(b.settings,d&&d.settings||{}),
+    incomes:d&&d.incomes||{},
+    fixed:Array.isArray(d&&d.fixed)?d.fixed:[],
+    expenses:Array.isArray(d&&d.expenses)?d.expenses:[],
+    plans:Array.isArray(d&&d.plans)?d.plans:[]
+  };
+}
+async function pullCloud(){
+  if(!cloudClient||!cloudUser)return false;
+  cloudReady=false;cloudStatus='Chargement du budget cloud…';
+  try{
+    const {data,error}=await cloudClient.from('budget_data').select('state').eq('user_id',cloudUser.id).maybeSingle();
+    if(error)throw error;
+    if(data&&data.state){
+      S=cleanCloudState(data.state);
+      localStorage.setItem(KEY,JSON.stringify(S));
+      cloudStatus='Budget chargé depuis le cloud ✓';
+    }else{
+      const {error:upError}=await cloudClient.from('budget_data').upsert({
+        user_id:cloudUser.id,state:S,updated_at:new Date().toISOString()
+      },{onConflict:'user_id'});
+      if(upError)throw upError;
+      cloudStatus='Premier budget créé dans le cloud ✓';
+    }
+    cloudReady=true;
+    render();
+    return true;
+  }catch(e){
+    cloudStatus='Erreur cloud : '+(e.message||'vérifie la configuration SQL');
+    toast(cloudStatus);
+    render();
+    return false;
+  }
+}
+async function handleCloudSession(session){
+  cloudUser=session&&session.user?session.user:null;
+  cloudReady=false;
+  if(cloudUser){
+    cloudStatus='Connecté : '+cloudUser.email;
+    await pullCloud();
+  }else{
+    cloudStatus=cloudClient?'Non connecté':'Cloud non configuré';
+    render();
+  }
+}
+function scheduleCloudSave(){
+  if(!cloudReady||!cloudClient||!cloudUser)return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(pushCloud,850);
+}
+async function pushCloud(){
+  if(!cloudReady||!cloudClient||!cloudUser)return;
+  if(cloudBusy){cloudQueued=true;return}
+  cloudBusy=true;cloudQueued=false;
+  try{
+    const {error}=await cloudClient.from('budget_data').upsert({
+      user_id:cloudUser.id,state:S,updated_at:new Date().toISOString()
+    },{onConflict:'user_id'});
+    if(error)throw error;
+    cloudStatus='Synchronisé ✓';
+  }catch(e){
+    cloudStatus='Synchronisation impossible : '+(e.message||'erreur réseau');
+    toast('Cloud : synchronisation impossible');
+  }finally{
+    cloudBusy=false;
+    if(cloudQueued){cloudQueued=false;scheduleCloudSave()}
+    if(ui.tab==='set')render();
+  }
+}
+async function configureCloud(){
+  const url=(document.getElementById('cloud_url')?.value||'').trim().replace(/\/$/,'');
+  const key=(document.getElementById('cloud_key')?.value||'').trim();
+  if(!/^https:\/\/[a-z0-9.-]+$/i.test(url)||!key){toast('URL ou clé Supabase invalide');return}
+  cloudCfg={url,key};
+  try{localStorage.setItem(CLOUD_CFG,JSON.stringify(cloudCfg))}catch(e){}
+  if(!makeCloudClient()){toast('Impossible de configurer Supabase');return}
+  cloudStatus='Configuration enregistrée';
+  const {data,error}=await cloudClient.auth.getSession();
+  if(error){cloudStatus='Erreur : '+error.message;toast(cloudStatus);render();return}
+  await handleCloudSession(data.session);
+  toast('Configuration cloud enregistrée ✓');
+}
+async function cloudSignIn(){
+  const email=(document.getElementById('cloud_email')?.value||'').trim();
+  const password=document.getElementById('cloud_password')?.value||'';
+  if(!cloudClient){toast('Enregistre d’abord les paramètres Supabase');return}
+  if(!email||!password){toast('Saisis ton e-mail et ton mot de passe');return}
+  const {error}=await cloudClient.auth.signInWithPassword({email,password});
+  if(error)toast('Connexion : '+error.message);
+  else toast('Connexion réussie ✓');
+}
+async function cloudSignUp(){
+  const email=(document.getElementById('cloud_email')?.value||'').trim();
+  const password=document.getElementById('cloud_password')?.value||'';
+  if(!cloudClient){toast('Enregistre d’abord les paramètres Supabase');return}
+  if(!email||password.length<6){toast('Saisis un e-mail et un mot de passe de 6 caractères minimum');return}
+  const {data,error}=await cloudClient.auth.signUp({email,password});
+  if(error){toast('Inscription : '+error.message);return}
+  if(data.session)await handleCloudSession(data.session);
+  else toast('Compte créé. Vérifie ton e-mail pour confirmer l’inscription.');
+}
+async function cloudSignOut(){
+  if(!cloudClient)return;
+  const {error}=await cloudClient.auth.signOut({scope:'local'});
+  if(error)toast('Déconnexion : '+error.message);
+}
+async function cloudManualSync(){
+  if(!cloudUser){toast('Connecte-toi pour synchroniser');return}
+  if(confirm('Recharger le budget depuis le cloud ? Les données locales de cet appareil seront remplacées.')){
+    await pullCloud();
+  }
+}
 
 /* ---------- utilitaires ---------- */
 const pad=n=>String(n).padStart(2,'0');
@@ -376,8 +516,29 @@ function viewSet(){
     bk=`<div class="note">Une feuille de partage s’ouvre : choisissez « Enregistrer dans Fichiers », puis le dossier de votre choix (iCloud Drive, Sur mon iPhone…). En gardant le même nom, Fichiers propose de remplacer l’ancienne sauvegarde.</div>
       <button class="btn" data-a="bk">Sauvegarder dans Fichiers</button>`;
   }
+  const cloudPanel=`
+  <div class="sec">Synchronisation cloud</div>
+  <div class="glass t-blue" style="padding:16px">
+    <div class="stat">☁️ ${esc(cloudStatus)}</div>
+    <div class="note" style="margin:6px 0 12px">Les données sont conservées sur ton appareil et synchronisées dans ton espace Supabase lorsque tu es connecté.</div>
+    <div class="f"><label>URL du projet Supabase</label><input id="cloud_url" type="url" autocomplete="off" placeholder="https://xxxx.supabase.co" value="${esc(cloudCfg.url||'')}"></div>
+    <div class="f"><label>Clé publishable (ou anon public)</label><input id="cloud_key" type="password" autocomplete="off" placeholder="sb_publishable_… ou clé anon" value="${esc(cloudCfg.key||'')}"></div>
+    <button class="btn" data-a="cloudConfig">Enregistrer la configuration</button>
+    ${cloudUser?`
+      <div class="note" style="margin-top:12px">Compte : <b>${esc(cloudUser.email||'connecté')}</b></div>
+      <button class="btn sec2" data-a="cloudSync">Recharger depuis le cloud</button>
+      <button class="btn danger" data-a="cloudLogout">Se déconnecter</button>
+    `:`
+      <div class="f" style="margin-top:14px"><label>Adresse e-mail</label><input id="cloud_email" type="email" autocomplete="email" placeholder="toi@exemple.com"></div>
+      <div class="f"><label>Mot de passe</label><input id="cloud_password" type="password" autocomplete="current-password" placeholder="6 caractères minimum"></div>
+      <button class="btn" data-a="cloudLogin">Se connecter</button>
+      <button class="btn sec2" data-a="cloudSignup">Créer mon compte</button>
+    `}
+    <div class="note" style="margin-top:10px">Utilise le même compte sur chaque appareil. La synchronisation automatique démarre après la connexion.</div>
+  </div>`;
   return `
   <header class="top"><div><h1>Réglages</h1><div class="sub">Revenu, données, sauvegarde</div></div></header>
+  ${cloudPanel}
   <div class="glass t-green" style="padding:16px 16px 6px">
     ${tileHead('💼','rgba(48,194,95,.25)','Revenu')}
     <div class="f" style="margin-top:12px"><label>Revenu mensuel de base</label><input id="s_base" inputmode="decimal" value="${S.settings.base}"></div>
@@ -535,6 +696,11 @@ document.addEventListener('click',e=>{
     case 'pay':{e.stopPropagation();const p=find(S.plans,id);const d=p.month===thisM()?today():p.month+'-01';
       const ex={id:uid(),amount:p.amount,name:p.name,date:d,cat:p.cat};S.expenses.push(ex);p.done=true;p.expId=ex.id;save();render();break}
     case 'undo':{e.stopPropagation();const p=find(S.plans,id);S.expenses=S.expenses.filter(x=>x.id!==p.expId);p.done=false;delete p.expId;save();render();break}
+    case 'cloudConfig':configureCloud();break;
+    case 'cloudLogin':cloudSignIn();break;
+    case 'cloudSignup':cloudSignUp();break;
+    case 'cloudLogout':cloudSignOut();break;
+    case 'cloudSync':cloudManualSync();break;
     case 'bk':backupNow();break;
     case 'bkChoose':chooseFile();break;
     case 'bkStop':fh=null;hSet(null);meta.stale=false;saveMeta();toast('Fichier délié');render();break;
@@ -544,12 +710,18 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('file').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.settings)throw 0;localStorage.setItem(KEY,JSON.stringify(d));S=load();scheduleAuto();render();toast('Sauvegarde restaurée ✓')}catch(x){toast('Fichier invalide')}};
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.settings)throw 0;localStorage.setItem(KEY,JSON.stringify(d));S=load();scheduleAuto();scheduleCloudSave();render();toast('Sauvegarde restaurée ✓')}catch(x){toast('Fichier invalide')}};
   r.readAsText(f);e.target.value='';
 });
 
 render();
 if(hasPicker)hGet().then(h=>{if(h){fh=h;render()}});
+if(cloudConfigured()&&makeCloudClient()){
+  cloudClient.auth.getSession().then(({data,error})=>{
+    if(error){cloudStatus='Erreur de session : '+error.message;render();return}
+    handleCloudSession(data.session);
+  });
+}
 })();
 </script>
 </body>
