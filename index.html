@@ -100,28 +100,39 @@ body{
 body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none;transition:background .7s,opacity .5s}
 body::before{width:320px;height:320px;background:var(--o1);top:-90px;left:-100px;opacity:var(--orb1-op)}
 body::after{width:360px;height:360px;background:var(--o2);bottom:40px;right:-150px;opacity:var(--orb2-op)}
+
 #app{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
 .glass{
   background:var(--glass);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
   border:1px solid var(--edge);border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 var(--glass-inset);
 }
-/* teintes colorées */
+
+/* Teintes colorées */
 .t-blue{background-image:linear-gradient(150deg,rgba(10,132,255,.24),rgba(10,132,255,.03) 70%)}
 .t-green{background-image:linear-gradient(150deg,rgba(48,194,95,.26),rgba(48,194,95,.03) 70%)}
 .t-purple{background-image:linear-gradient(150deg,rgba(191,90,242,.26),rgba(191,90,242,.03) 70%)}
 .t-orange{background-image:linear-gradient(150deg,rgba(255,159,10,.28),rgba(255,159,10,.03) 70%)}
 .t-teal{background-image:linear-gradient(150deg,rgba(48,176,199,.26),rgba(48,176,199,.03) 70%)}
 .t-pink{background-image:linear-gradient(150deg,rgba(255,100,130,.26),rgba(255,100,130,.03) 70%)}
-header.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;margin:6px 2px 14px;gap:12px}
 h1{font-size:34px;letter-spacing:-.8px;margin:0;font-weight:700}
 .sub{color:var(--ink2);font-size:14px}
+.sync-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:650;padding:5px 10px;border-radius:99px;background:var(--glass2);border:1px solid var(--edge);color:var(--ink2);margin-top:6px}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.sync-dot.busy{background:var(--orange);animation:pulse 1s infinite}
+.sync-dot.err{background:var(--red)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
 .round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge);
-  background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--accent);font-size:22px;font-weight:500;cursor:pointer;padding:0;box-shadow:var(--shadow)}
+  background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--accent);font-size:22px;font-weight:500;cursor:pointer;padding:0;box-shadow:var(--shadow);flex:none}
 .round:active{transform:scale(.92)}
 .round.fill{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:0}
+
 .mswitch{display:flex;align-items:center;justify-content:space-between;padding:6px;margin-bottom:14px;border-radius:999px}
 .mswitch b{font-size:16px;font-weight:600}
 .mswitch .round{width:36px;height:36px;box-shadow:none;background:transparent;border:none}
+
 .hero{padding:20px 20px 18px;margin-bottom:14px}
 .lbl{font-size:12px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
 .big{font-size:42px;font-weight:700;letter-spacing:-1.4px;margin:4px 0 2px;line-height:1.1}
@@ -140,10 +151,12 @@ h1{font-size:34px;letter-spacing:-.8px;margin:0;font-weight:700}
 .p-orange{background:rgba(255,159,10,.2);color:var(--orange)}
 .p-red{background:rgba(255,69,58,.16);color:var(--red)}
 .p-purple{background:rgba(191,90,242,.17);color:var(--purple)}
+
 .bar{height:10px;border-radius:99px;background:var(--field);overflow:hidden;margin:16px 0 10px}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .5s cubic-bezier(.2,.8,.2,1)}
 .bar.over i{background:linear-gradient(90deg,#ff9f0a,#ff453a)}
 .row2{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .tile{padding:15px}
 .tile .v{font-size:20px;font-weight:680;letter-spacing:-.5px;margin-top:8px}
@@ -151,8 +164,10 @@ h1{font-size:34px;letter-spacing:-.8px;margin:0;font-weight:700}
 .tile.tap{cursor:pointer}.tile.tap:active{transform:scale(.97)}
 .th{display:flex;align-items:center;gap:8px}
 .ti{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px}
+
 .sec{font-size:13px;color:var(--ink2);font-weight:650;text-transform:uppercase;letter-spacing:.5px;margin:20px 6px 8px;display:flex;align-items:center;gap:8px}
 .sec::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--accent))}
+
 .list{padding:4px 0;overflow:hidden}
 .item{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
 .item+.item{border-top:1px solid var(--edge2)}
@@ -164,35 +179,42 @@ h1{font-size:34px;letter-spacing:-.8px;margin:0;font-weight:700}
 .amt{font-weight:650;font-size:16px;white-space:nowrap}
 .amt.out{color:var(--pink)}
 .amt.done{color:var(--ink3);text-decoration:line-through}
+
 .cat{padding:12px 16px}
 .cat .t{display:flex;justify-content:space-between;font-size:15px;font-weight:550}
 .cat .b{height:7px;border-radius:9px;background:var(--field);margin-top:8px;overflow:hidden}
 .cat .b i{display:block;height:100%;border-radius:9px}
+
 .seg{display:flex;padding:4px;border-radius:14px;background:var(--field);margin-bottom:14px}
 .seg button{flex:1;border:0;background:transparent;padding:9px;font:inherit;font-size:14px;font-weight:600;color:var(--ink2);border-radius:11px;cursor:pointer}
 .seg button.on{background:var(--glass2);color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .empty{text-align:center;color:var(--ink2);padding:34px 20px;font-size:15px}
 .chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
 .chip.ex{background:rgba(255,159,10,.2);color:var(--orange)}
+
 .sw{width:51px;height:31px;border-radius:99px;background:var(--field);border:0;position:relative;cursor:pointer;flex:none;transition:.25s;padding:0}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.25s}
 .sw.on{background:var(--green)}.sw.on::after{transform:translateX(20px)}
 .pay{border:0;background:rgba(48,194,95,.18);color:var(--green);font:inherit;font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;cursor:pointer}
 .undo{border:0;background:var(--field);color:var(--ink2);font:inherit;font-weight:700;font-size:13px;padding:8px 12px;border-radius:99px;cursor:pointer}
+
 .btn{display:block;width:100%;border:0;font:inherit;font-weight:650;font-size:17px;padding:15px;border-radius:16px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;cursor:pointer;margin-top:10px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .btn:active{transform:scale(.98);opacity:.9}
 .btn.sec2{background:var(--field);color:var(--ink);box-shadow:none}
 .btn.danger{background:rgba(255,69,58,.14);color:var(--red);box-shadow:none}
-/* sélecteur de thèmes */
+
+/* Sélecteur de thèmes */
 .themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:10px}
 .tcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:var(--field);color:var(--ink);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;transition:.2s}
 .tcard.on{border-color:var(--accent);background:var(--glass2);box-shadow:0 4px 12px rgba(0,0,0,.1)}
 .tcard .dot{width:32px;height:32px;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.6)}
-/* écran de connexion */
+
+/* Écran de connexion */
 .auth-wrap{min-height:85vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0}
-.auth-card{padding:26px 22px}
-.auth-logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15)}
-/* tab bar */
+.auth-card{padding:28px 22px}
+.auth-logo{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:30px;margin:0 auto 14px;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+
+/* Tab bar */
 nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;justify-content:center;pointer-events:none;z-index:20}
 nav .bar2{pointer-events:auto;display:flex;gap:2px;padding:6px;border-radius:999px;width:min(92vw,420px);
   background:var(--glass);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
@@ -200,7 +222,8 @@ nav .bar2{pointer-events:auto;display:flex;gap:2px;padding:6px;border-radius:999
 nav button{flex:1;border:0;background:transparent;border-radius:999px;padding:8px 2px 7px;font:inherit;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:600}
 nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1px 0 var(--glass-inset),0 2px 10px rgba(0,0,0,.08)}
-/* sheet */
+
+/* Sheet */
 #ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:center}
 #ov.open{opacity:1;pointer-events:auto}
 #sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:30px 30px 0 0;padding:10px 20px calc(env(safe-area-inset-bottom) + 20px);
@@ -229,13 +252,17 @@ nav button.on{color:var(--accent);background:var(--glass2);box-shadow:inset 0 1p
 <script>
 (function(){
 /* =========================================================================
-   CONFIGURATION SUPABASE
-   Renseigne ci-dessous l'URL de ton projet et ta clé publique (anon / publishable).
-   Ne jamais mettre la clé service_role ici.
+   1. CONFIGURATION SUPABASE (À COMPLÉTER AVEC VOS PROPRES IDENTIFIANTS)
+   - Remplacez SUPABASE_URL par l'URL de votre projet (ex: https://xyz.supabase.co)
+   - Remplacez SUPABASE_ANON_KEY par votre clé publique (anon / publishable)
+   - NE JAMAIS mettre la clé service_role ici.
    ========================================================================= */
 const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
 const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
 
+/* =========================================================================
+   2. DÉFINITION DES THÈMES ET CATÉGORIES
+   ========================================================================= */
 const THEMES = {
   verre:  { name:'Verre',             grad:'linear-gradient(135deg,#64d2ff,#0a84ff)', meta:'#0a84ff' },
   ocean:  { name:'Océan',             grad:'linear-gradient(135deg,#00b4d8,#0077b6)', meta:'#0077b6' },
@@ -244,7 +271,7 @@ const THEMES = {
   nuit:   { name:'Nuit',              grad:'linear-gradient(135deg,#312e81,#0f172a)', meta:'#090d16' }
 };
 
-const CATS={
+const CATS = {
   logement:['Logement','🏠','#5e8bff'],
   alimentation:['Alimentation','🛒','#30c25f'],
   transport:['Transport','🚗','#ff9f0a'],
@@ -256,218 +283,314 @@ const CATS={
   autre:['Autre','✨','#8e8e93']
 };
 
-const def=()=>({settings:{base:300000,cur:'FCFA',theme:'verre'},incomes:{},fixed:[],expenses:[],plans:[]});
-let S=def();
+/* =========================================================================
+   3. ÉTAT EN MÉMOIRE (ZÉRO STOCKAGE LOCAL)
+   ========================================================================= */
+const defaultState = () => ({
+  settings: { base: 300000, cur: 'FCFA', theme: 'verre' },
+  incomes: {},
+  fixed: [],
+  expenses: [],
+  plans: []
+});
 
-function cleanState(d){
-  const b=def();
-  const st=Object.assign(b.settings,d&&d.settings||{});
-  if(!THEMES[st.theme])st.theme='verre';
+let S = defaultState();
+
+function normalizeState(raw) {
+  const base = defaultState();
+  const st = Object.assign(base.settings, (raw && raw.settings) || {});
+  if (!THEMES[st.theme]) st.theme = 'verre';
   return {
-    settings:st,
-    incomes:d&&d.incomes||{},
-    fixed:Array.isArray(d&&d.fixed)?d.fixed:[],
-    expenses:Array.isArray(d&&d.expenses)?d.expenses:[],
-    plans:Array.isArray(d&&d.plans)?d.plans:[]
+    settings: st,
+    incomes: (raw && typeof raw.incomes === 'object' && !Array.isArray(raw.incomes)) ? raw.incomes : {},
+    fixed: Array.isArray(raw && raw.fixed) ? raw.fixed : [],
+    expenses: Array.isArray(raw && raw.expenses) ? raw.expenses : [],
+    plans: Array.isArray(raw && raw.plans) ? raw.plans : []
   };
 }
 
-function applyTheme(t){
-  const key=THEMES[t]?t:'verre';
-  document.body.dataset.theme=key;
-  const meta=document.getElementById('meta-theme');
-  if(meta)meta.setAttribute('content',THEMES[key].meta);
+function applyTheme(themeKey) {
+  const key = THEMES[themeKey] ? themeKey : 'verre';
+  document.body.dataset.theme = key;
+  const meta = document.getElementById('meta-theme');
+  if (meta) meta.setAttribute('content', THEMES[key].meta);
 }
 
-/* ---------- Client et synchronisation Supabase (100 % Cloud) ---------- */
-let supabaseClient=null;
-let currentUser=null;
-let cloudReady=false;
-let cloudLoading=true;
-let cloudStatus='Initialisation…';
-let syncTimer=null,syncBusy=false,syncQueued=false;
+/* =========================================================================
+   4. AUTHENTIFICATION & SYNCHRONISATION SUPABASE
+   ========================================================================= */
+let sb = null;
+let currentUser = null;
+let cloudReady = false;
+let cloudLoading = true;
+let cloudStatus = 'Initialisation…';
+let syncState = 'ok'; // 'ok' | 'busy' | 'err'
+let syncTimer = null;
+let syncBusy = false;
+let syncQueued = false;
 
-function initSupabase(){
-  if(!window.supabase || !SUPABASE_URL.startsWith('https://') || SUPABASE_URL.includes('VOTRE-PROJET')){
-    cloudStatus='Configure SUPABASE_URL et SUPABASE_ANON_KEY dans index.html';
-    cloudLoading=false;
+function isConfigured() {
+  return Boolean(
+    window.supabase &&
+    SUPABASE_URL.startsWith('https://') &&
+    !SUPABASE_URL.includes('VOTRE-PROJET') &&
+    SUPABASE_ANON_KEY &&
+    !SUPABASE_ANON_KEY.includes('VOTRE-CLE')
+  );
+}
+
+function initSupabase() {
+  if (!isConfigured()) {
+    cloudStatus = 'Configure SUPABASE_URL et SUPABASE_ANON_KEY dans index.html';
+    cloudLoading = false;
     render();
     return;
   }
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  supabaseClient.auth.onAuthStateChange((event,session)=>{
-    setTimeout(()=>handleSession(session),0);
+
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  sb.auth.onAuthStateChange((_event, session) => {
+    setTimeout(() => onSessionChange(session), 0);
   });
-  supabaseClient.auth.getSession().then(({data,error})=>{
-    if(error){
-      cloudStatus='Erreur de session : '+error.message;
-      cloudLoading=false;
+
+  sb.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      cloudStatus = 'Erreur de session : ' + error.message;
+      cloudLoading = false;
       render();
       return;
     }
-    handleSession(data.session);
+    onSessionChange(data.session);
   });
 }
 
-async function handleSession(session){
-  currentUser=session&&session.user?session.user:null;
-  cloudReady=false;
-  if(!currentUser){
-    S=def();
+async function onSessionChange(session) {
+  currentUser = (session && session.user) ? session.user : null;
+  cloudReady = false;
+
+  if (!currentUser) {
+    S = defaultState();
     applyTheme('verre');
-    cloudLoading=false;
-    cloudStatus='Déconnecté';
+    cloudLoading = false;
+    cloudStatus = 'Connecte-toi avec ton compte Supabase';
     render();
     return;
   }
-  cloudLoading=true;
-  cloudStatus='Chargement depuis Supabase…';
+
+  cloudLoading = true;
+  cloudStatus = 'Chargement du budget…';
   render();
-  await loadFromSupabase();
+  await pullFromSupabase();
 }
 
-async function loadFromSupabase(){
-  if(!supabaseClient||!currentUser)return;
-  try{
-    const {data,error}=await supabaseClient
+async function pullFromSupabase() {
+  if (!sb || !currentUser) return;
+  syncState = 'busy';
+  try {
+    const { data, error } = await sb
       .from('budget_data')
       .select('state')
-      .eq('user_id',currentUser.id)
+      .eq('user_id', currentUser.id)
       .maybeSingle();
-    if(error)throw error;
-    if(data&&data.state){
-      S=cleanState(data.state);
-      cloudStatus='Synchronisé ✓';
-    }else{
-      S=def();
-      const {error:upError}=await supabaseClient
+
+    if (error) throw error;
+
+    if (data && data.state) {
+      S = normalizeState(data.state);
+      cloudStatus = 'Synchronisé';
+    } else {
+      S = defaultState();
+      const { error: upErr } = await sb
         .from('budget_data')
         .upsert({
-          user_id:currentUser.id,
-          state:S,
-          updated_at:new Date().toISOString()
-        },{onConflict:'user_id'});
-      if(upError)throw upError;
-      cloudStatus='Espace initialisé ✓';
+          user_id: currentUser.id,
+          state: S,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id' });
+      if (upErr) throw upErr;
+      cloudStatus = 'Espace cloud créé';
     }
+
     applyTheme(S.settings.theme);
-    cloudReady=true;
-  }catch(e){
-    cloudStatus='Erreur de chargement : '+(e.message||'vérifie ta connexion');
+    cloudReady = true;
+    syncState = 'ok';
+  } catch (err) {
+    syncState = 'err';
+    cloudStatus = 'Erreur : ' + (err.message || 'impossible de charger les données');
     toast(cloudStatus);
-  }finally{
-    cloudLoading=false;
+  } finally {
+    cloudLoading = false;
     render();
   }
 }
 
-function save(){
+function save() {
   applyTheme(S.settings.theme);
-  if(!cloudReady||!supabaseClient||!currentUser)return;
-  cloudStatus='Synchronisation…';
+  if (!cloudReady || !sb || !currentUser) return;
+  syncState = 'busy';
+  cloudStatus = 'Synchronisation…';
   clearTimeout(syncTimer);
-  syncTimer=setTimeout(pushToSupabase,600);
+  syncTimer = setTimeout(pushToSupabase, 550);
 }
 
-async function pushToSupabase(){
-  if(!cloudReady||!supabaseClient||!currentUser)return;
-  if(syncBusy){syncQueued=true;return}
-  syncBusy=true;syncQueued=false;
-  try{
-    const {error}=await supabaseClient
+async function pushToSupabase() {
+  if (!cloudReady || !sb || !currentUser) return;
+  if (syncBusy) {
+    syncQueued = true;
+    return;
+  }
+  syncBusy = true;
+  syncQueued = false;
+
+  try {
+    const { error } = await sb
       .from('budget_data')
       .upsert({
-        user_id:currentUser.id,
-        state:S,
-        updated_at:new Date().toISOString()
-      },{onConflict:'user_id'});
-    if(error)throw error;
-    cloudStatus='Synchronisé ✓';
-  }catch(e){
-    cloudStatus='Erreur de synchronisation : '+(e.message||'réseau');
-    toast('Synchronisation impossible');
-  }finally{
-    syncBusy=false;
-    if(syncQueued){syncQueued=false;save()}
-    if(ui.tab==='set')render();
+        user_id: currentUser.id,
+        state: S,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+
+    if (error) throw error;
+    syncState = 'ok';
+    cloudStatus = 'Synchronisé';
+  } catch (err) {
+    syncState = 'err';
+    cloudStatus = 'Erreur sync : ' + (err.message || 'réseau');
+    toast('Échec de la synchronisation cloud');
+  } finally {
+    syncBusy = false;
+    if (syncQueued) {
+      syncQueued = false;
+      save();
+    } else {
+      updateSyncIndicators();
+    }
   }
 }
 
-async function signIn(){
-  const email=(document.getElementById('auth_email')?.value||'').trim();
-  const password=document.getElementById('auth_password')?.value||'';
-  if(!supabaseClient){toast('Configuration Supabase manquante dans le code');return}
-  if(!email||!password){toast('Saisis ton e-mail et ton mot de passe');return}
-  cloudLoading=true;render();
-  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-  if(error){
-    cloudLoading=false;
-    toast('Connexion refusée : '+error.message);
+function updateSyncIndicators() {
+  const dot = document.getElementById('sync-dot');
+  const txt = document.getElementById('sync-txt');
+  if (dot) dot.className = 'sync-dot' + (syncState === 'busy' ? ' busy' : syncState === 'err' ? ' err' : '');
+  if (txt) txt.textContent = cloudStatus;
+  if (ui.tab === 'set') render();
+}
+
+async function handleSignIn(e) {
+  e.preventDefault();
+  const email = (document.getElementById('auth_email')?.value || '').trim();
+  const password = document.getElementById('auth_password')?.value || '';
+  if (!sb) {
+    toast('Configure SUPABASE_URL et SUPABASE_ANON_KEY dans le code');
+    return;
+  }
+  if (!email || !password) {
+    toast('Saisis ton e-mail et ton mot de passe');
+    return;
+  }
+  cloudLoading = true;
+  render();
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) {
+    cloudLoading = false;
+    toast('Connexion refusée : ' + error.message);
     render();
   }
 }
 
-async function signOut(){
-  if(!supabaseClient)return;
-  const {error}=await supabaseClient.auth.signOut({scope:'local'});
-  if(error)toast('Erreur : '+error.message);
+async function handleSignOut() {
+  if (!sb) return;
+  const { error } = await sb.auth.signOut({ scope: 'local' });
+  if (error) toast('Déconnexion : ' + error.message);
 }
 
-/* ---------- utilitaires ---------- */
-const pad=n=>String(n).padStart(2,'0');
-const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=()=>ds(new Date());
-const thisM=()=>today().slice(0,7);
-const addM=(m,n)=>{let [y,mo]=m.split('-').map(Number);mo=mo-1+n;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+'-'+pad(mo+1)};
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const mlabel=m=>{const [y,mo]=m.split('-').map(Number);return cap(new Date(y,mo-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))};
-const dlabel=d=>{const [y,m,j]=d.split('-').map(Number);return cap(new Date(y,m-1,j).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))};
-const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>(Math.round(n)).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g,'\u00a0')+'\u00a0'+S.settings.cur;
-const num=v=>{const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.'));return isNaN(n)?0:n};
-const greet=()=>{const h=new Date().getHours();return h<12?'Bonjour':h<18?'Bon après-midi':'Bonsoir'};
+/* =========================================================================
+   5. UTILITAIRES DATES, MONTANTS ET CALCULS
+   ========================================================================= */
+const pad = n => String(n).padStart(2, '0');
+const ds = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ds(new Date());
+const thisM = () => today().slice(0, 7);
+const addM = (m, n) => {
+  let [y, mo] = m.split('-').map(Number);
+  mo = mo - 1 + n;
+  y += Math.floor(mo / 12);
+  mo = ((mo % 12) + 12) % 12;
+  return y + '-' + pad(mo + 1);
+};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const mlabel = m => {
+  const [y, mo] = m.split('-').map(Number);
+  return cap(new Date(y, mo - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }));
+};
+const dlabel = d => {
+  const [y, m, j] = d.split('-').map(Number);
+  return cap(new Date(y, m - 1, j).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }));
+};
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0]/g, '\u00a0') + '\u00a0' + S.settings.cur;
+const num = v => {
+  const n = parseFloat(String(v).replace(/\s/g, '').replace(',', '.'));
+  return isNaN(n) ? 0 : n;
+};
+const greet = () => {
+  const h = new Date().getHours();
+  return h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+};
+
 let toastT;
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
-
-const ui={tab:'home',month:thisM(),pmonth:addM(thisM(),1),es:'p'};
-
-const fixedFor=m=>S.fixed.filter(f=>f.active&&f.from<=m);
-const expFor=m=>S.expenses.filter(e=>e.date.startsWith(m));
-const incomeFor=m=>S.incomes[m]!=null?S.incomes[m]:S.settings.base;
-const sum=a=>a.reduce((t,x)=>t+x.amount,0);
-function stats(m){
-  const income=incomeFor(m),fx=sum(fixedFor(m)),ex=sum(expFor(m));
-  const planned=sum(S.plans.filter(p=>p.month===m&&!p.done));
-  return{income,fx,ex,planned,reste:income-fx-ex,projete:income-fx-ex-planned};
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-/* ---------- jauge semi-circulaire segmentée ---------- */
-function gauge(ratio){
-  const N=32,cx=150,cy=150,r=120,gap=2.4;
-  const seg=(180-gap*(N-1))/N;
-  const fill=Math.round(Math.max(0,Math.min(1,ratio))*N);
-  const P=a=>[cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)];
-  let out='';
-  for(let i=0;i<N;i++){
-    const a0=180-i*(seg+gap),a1=a0-seg;
-    const [x0,y0]=P(a0),[x1,y1]=P(a1);
-    const hue=Math.round(i/(N-1)*140);
-    const col=i<fill?`hsl(${hue} 85% 55%)`:'var(--field)';
-    out+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="19" stroke-linecap="round" fill="none"/>`;
+const ui = { tab: 'home', month: thisM(), pmonth: addM(thisM(), 1), es: 'p' };
+
+const fixedFor = m => S.fixed.filter(f => f.active && f.from <= m);
+const expFor = m => S.expenses.filter(e => e.date.startsWith(m));
+const incomeFor = m => S.incomes[m] != null ? S.incomes[m] : S.settings.base;
+const sum = a => a.reduce((t, x) => t + x.amount, 0);
+
+function stats(m) {
+  const income = incomeFor(m);
+  const fx = sum(fixedFor(m));
+  const ex = sum(expFor(m));
+  const planned = sum(S.plans.filter(p => p.month === m && !p.done));
+  return { income, fx, ex, planned, reste: income - fx - ex, projete: income - fx - ex - planned };
+}
+
+/* =========================================================================
+   6. COMPOSANTS VISUELS ET VUES
+   ========================================================================= */
+function gauge(ratio) {
+  const N = 32, cx = 150, cy = 150, r = 120, gap = 2.4;
+  const seg = (180 - gap * (N - 1)) / N;
+  const fill = Math.round(Math.max(0, Math.min(1, ratio)) * N);
+  const P = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
+  let out = '';
+  for (let i = 0; i < N; i++) {
+    const a0 = 180 - i * (seg + gap), a1 = a0 - seg;
+    const [x0, y0] = P(a0), [x1, y1] = P(a1);
+    const hue = Math.round(i / (N - 1) * 140);
+    const col = i < fill ? `hsl(${hue} 85% 55%)` : 'var(--field)';
+    out += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="19" stroke-linecap="round" fill="none"/>`;
   }
   return `<svg viewBox="0 0 300 165" aria-hidden="true">${out}</svg>`;
 }
 
-/* ---------- vue connexion ---------- */
-function viewLogin(){
+function viewLogin() {
   return `
   <div class="auth-wrap">
     <div class="glass auth-card t-blue">
       <div class="auth-logo">💳</div>
-      <h1 style="text-align:center;font-size:28px;margin-bottom:6px">Budget Cloud</h1>
-      <div class="sub" style="text-align:center;margin-bottom:22px">Connecte-toi pour accéder à tes données synchronisées</div>
-      ${cloudLoading?'<div class="empty">Chargement en cours…</div>':`
+      <h1 style="text-align:center;font-size:28px;margin-bottom:6px">Budget</h1>
+      <div class="sub" style="text-align:center;margin-bottom:22px">Connexion à ton espace cloud sécurisé</div>
+      ${cloudLoading ? '<div class="empty">Chargement en cours…</div>' : `
         <form id="login_form">
           <div class="f"><label>Adresse e-mail</label><input id="auth_email" type="email" autocomplete="email" placeholder="ton.email@exemple.com" required></div>
           <div class="f"><label>Mot de passe</label><input id="auth_password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
@@ -479,272 +602,383 @@ function viewLogin(){
   </div>`;
 }
 
-/* ---------- vues principales ---------- */
-const catIco=c=>{const k=CATS[c]||CATS.autre;return `<div class="ico" style="background:${k[2]}2b">${k[1]}</div>`};
-const monthSwitch=(m,p,n)=>`<div class="glass mswitch"><button class="round" data-a="${p}">‹</button><b>${mlabel(m)}</b><button class="round" data-a="${n}">›</button></div>`;
-const tileHead=(ico,bg,label)=>`<div class="th"><span class="ti" style="background:${bg}">${ico}</span><span class="lbl">${label}</span></div>`;
-const expRow=e=>`<div class="item" data-a="editExp" data-id="${e.id}">${catIco(e.cat)}<div class="mid"><b>${esc(e.name)}</b><span>${(CATS[e.cat]||CATS.autre)[0]} · ${e.date.slice(8)}/${e.date.slice(5,7)}</span></div><div class="amt out">−${fmt(e.amount)}</div></div>`;
+const syncPill = () => `<div class="sync-badge"><span id="sync-dot" class="sync-dot ${syncState === 'busy' ? 'busy' : syncState === 'err' ? 'err' : ''}"></span><span id="sync-txt">${esc(cloudStatus)}</span></div>`;
+const catIco = c => { const k = CATS[c] || CATS.autre; return `<div class="ico" style="background:${k[2]}2b">${k[1]}</div>`; };
+const monthSwitch = (m, p, n) => `<div class="glass mswitch"><button class="round" data-a="${p}">‹</button><b>${mlabel(m)}</b><button class="round" data-a="${n}">›</button></div>`;
+const tileHead = (ico, bg, label) => `<div class="th"><span class="ti" style="background:${bg}">${ico}</span><span class="lbl">${label}</span></div>`;
+const expRow = e => `<div class="item" data-a="editExp" data-id="${e.id}">${catIco(e.cat)}<div class="mid"><b>${esc(e.name)}</b><span>${(CATS[e.cat] || CATS.autre)[0]} · ${e.date.slice(8)}/${e.date.slice(5, 7)}</span></div><div class="amt out">−${fmt(e.amount)}</div></div>`;
 
-function viewHome(){
-  const m=ui.month,s=stats(m);
-  const ratio=s.income>0?s.reste/s.income:0;
-  const pct=Math.max(0,Math.round(ratio*100));
-  const cur=m===thisM();
-  let hint='',gl;
-  if(cur){
-    const n=new Date(),dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),left=dim-n.getDate()+1;
-    hint=s.reste>0?`≈ ${fmt(s.reste/left)} / jour · ${left} j`:'Budget dépassé';
-    gl='Restant au '+n.toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-  }else{
-    hint=m>thisM()?'Mois à venir':'Mois terminé';
-    gl=m>thisM()?'Disponible':'Restant en fin de mois';
+function viewHome() {
+  const m = ui.month, s = stats(m);
+  const ratio = s.income > 0 ? s.reste / s.income : 0;
+  const pct = Math.max(0, Math.round(ratio * 100));
+  const cur = m === thisM();
+  let hint = '', gl;
+  if (cur) {
+    const n = new Date(), dim = new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate(), left = dim - n.getDate() + 1;
+    hint = s.reste > 0 ? `≈ ${fmt(s.reste / left)} / jour · ${left} j` : 'Budget dépassé';
+    gl = 'Restant au ' + n.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  } else {
+    hint = m > thisM() ? 'Mois à venir' : 'Mois terminé';
+    gl = m > thisM() ? 'Disponible' : 'Restant en fin de mois';
   }
-  const mood=s.reste<0?'Budget dépassé ⚠️':ratio>.5?'Tout va bien 🌿':ratio>.25?'Reste attentif ✨':'Budget serré 🔥';
-  const pc=s.reste<0?'p-red':ratio>.5?'p-green':ratio>.25?'p-orange':'p-red';
-  const gv=fmt(s.reste);
-  const cats={};
-  fixedFor(m).forEach(f=>cats[f.cat]=(cats[f.cat]||0)+f.amount);
-  expFor(m).forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.amount);
-  const tot=Object.values(cats).reduce((a,b)=>a+b,0);
-  const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{const k=CATS[c]||CATS.autre;
-    return `<div class="cat"><div class="t"><span>${k[1]} ${k[0]}</span><span>${fmt(v)}</span></div><div class="b"><i style="width:${v/tot*100}%;background:${k[2]}"></i></div></div>`}).join('');
-  const recent=expFor(m).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(expRow).join('');
+  const mood = s.reste < 0 ? 'Budget dépassé ⚠️' : ratio > .5 ? 'Tout va bien 🌿' : ratio > .25 ? 'Reste attentif ✨' : 'Budget serré 🔥';
+  const pc = s.reste < 0 ? 'p-red' : ratio > .5 ? 'p-green' : ratio > .25 ? 'p-orange' : 'p-red';
+  const gv = fmt(s.reste);
+
+  const cats = {};
+  fixedFor(m).forEach(f => cats[f.cat] = (cats[f.cat] || 0) + f.amount);
+  expFor(m).forEach(e => cats[e.cat] = (cats[e.cat] || 0) + e.amount);
+  const tot = Object.values(cats).reduce((a, b) => a + b, 0);
+  const catRows = Object.entries(cats).sort((a, b) => b[1] - a[1]).map(([c, v]) => {
+    const k = CATS[c] || CATS.autre;
+    return `<div class="cat"><div class="t"><span>${k[1]} ${k[0]}</span><span>${fmt(v)}</span></div><div class="b"><i style="width:${v / tot * 100}%;background:${k[2]}"></i></div></div>`;
+  }).join('');
+
+  const recent = expFor(m).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5).map(expRow).join('');
+
   return `
-  <header class="top"><div><h1>${greet()} 👋</h1><div class="sub">${cap(new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</div></div><button class="round fill" data-a="addExp">+</button></header>
-  ${monthSwitch(m,'mprev','mnext')}
+  <header class="top">
+    <div>
+      <h1>${greet()} 👋</h1>
+      <div class="sub">${cap(new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}</div>
+      ${syncPill()}
+    </div>
+    <button class="round fill" data-a="addExp">+</button>
+  </header>
+  ${monthSwitch(m, 'mprev', 'mnext')}
   <div class="glass hero t-blue">
     <div class="mood">${mood}</div>
-    <div class="gwrap">${gauge(ratio)}<div class="gc"><div class="gv ${s.reste<0?'neg':''}" style="${gv.length>13?'font-size:25px':''}">${gv}</div><div class="gl">${gl}</div></div></div>
+    <div class="gwrap">${gauge(ratio)}<div class="gc"><div class="gv ${s.reste < 0 ? 'neg' : ''}" style="${gv.length > 13 ? 'font-size:25px' : ''}">${gv}</div><div class="gl">${gl}</div></div></div>
     <div class="pills"><span class="pill ${pc}">${pct}% du revenu restant</span><span class="pill p-blue">${hint}</span></div>
   </div>
   <div class="grid">
-    <div class="glass tile tap t-green" data-a="income">${tileHead('💼','rgba(48,194,95,.25)','Revenu')}<div class="v">${fmt(s.income)}</div><div class="s">${S.incomes[m]!=null?'Salaire réel':'Base prévue'} · modifier</div></div>
-    <div class="glass tile t-blue">${tileHead('📌','rgba(10,132,255,.25)','Fixes')}<div class="v">${fmt(s.fx)}</div><div class="s">${fixedFor(m).length} charges</div></div>
-    <div class="glass tile t-purple">${tileHead('🧾','rgba(191,90,242,.25)','Ponctuelles')}<div class="v">${fmt(s.ex)}</div><div class="s">${expFor(m).length} dépenses</div></div>
-    <div class="glass tile t-orange">${tileHead('🗓️','rgba(255,159,10,.28)','Prévu')}<div class="v">${fmt(s.planned)}</div><div class="s">Projeté : ${fmt(s.projete)}</div></div>
+    <div class="glass tile tap t-green" data-a="income">${tileHead('💼', 'rgba(48,194,95,.25)', 'Revenu')}<div class="v">${fmt(s.income)}</div><div class="s">${S.incomes[m] != null ? 'Salaire réel' : 'Base prévue'} · modifier</div></div>
+    <div class="glass tile t-blue">${tileHead('📌', 'rgba(10,132,255,.25)', 'Fixes')}<div class="v">${fmt(s.fx)}</div><div class="s">${fixedFor(m).length} charges</div></div>
+    <div class="glass tile t-purple">${tileHead('🧾', 'rgba(191,90,242,.25)', 'Ponctuelles')}<div class="v">${fmt(s.ex)}</div><div class="s">${expFor(m).length} dépenses</div></div>
+    <div class="glass tile t-orange">${tileHead('🗓️', 'rgba(255,159,10,.28)', 'Prévu')}<div class="v">${fmt(s.planned)}</div><div class="s">Projeté : ${fmt(s.projete)}</div></div>
   </div>
   <div class="sec">Par catégorie</div>
-  <div class="glass list">${catRows||'<div class="empty">Aucune dépense ce mois-ci</div>'}</div>
+  <div class="glass list">${catRows || '<div class="empty">Aucune dépense ce mois-ci</div>'}</div>
   <div class="sec">Dernières dépenses</div>
-  <div class="glass list">${recent||'<div class="empty">Appuyez sur + pour ajouter une dépense</div>'}</div>`;
+  <div class="glass list">${recent || '<div class="empty">Appuyez sur + pour ajouter une dépense</div>'}</div>`;
 }
 
-function viewExp(){
-  const m=ui.month;
-  let body='';
-  if(ui.es==='p'){
-    const list=expFor(m);
-    const groups={};list.forEach(e=>(groups[e.date]=groups[e.date]||[]).push(e));
-    body=Object.keys(groups).sort().reverse().map(d=>{const t=sum(groups[d]);return `<div class="sec">${dlabel(d)}<span style="margin-left:auto;text-transform:none;letter-spacing:0;color:var(--pink)">−${fmt(t)}</span></div><div class="glass list">${groups[d].map(expRow).join('')}</div>`}).join('')
-      ||'<div class="glass empty">Aucune dépense ponctuelle ce mois-ci.<br>Appuyez sur + pour en ajouter.</div>';
-    body=`<div class="glass tile t-purple" style="margin-bottom:6px">${tileHead('🧾','rgba(191,90,242,.25)','Total ponctuelles')}<div class="v" style="font-size:26px">${fmt(sum(list))}</div></div>`+body;
-  }else{
-    const all=S.fixed.slice().sort((a,b)=>a.day-b.day);
-    body=`<div class="glass tile t-blue" style="margin-bottom:14px">${tileHead('📌','rgba(10,132,255,.25)','Total fixes · '+mlabel(m))}<div class="v" style="font-size:26px">${fmt(sum(fixedFor(m)))}</div></div>`+
-    (all.length?`<div class="glass list">${all.map(f=>`<div class="item" data-a="editFixed" data-id="${f.id}">${catIco(f.cat)}<div class="mid"><b>${esc(f.name)}</b><span>Le ${f.day} de chaque mois · dès ${mlabel(f.from)}</span></div><div class="amt" style="margin-right:6px;${f.active?'':'opacity:.4'}">${fmt(f.amount)}</div><button class="sw ${f.active?'on':''}" data-a="togFixed" data-id="${f.id}" aria-label="Actif"></button></div>`).join('')}</div>`
-      :'<div class="glass empty">Aucune charge fixe.<br>Ajoutez loyer, abonnements, crédits…</div>');
+function viewExp() {
+  const m = ui.month;
+  let body = '';
+  if (ui.es === 'p') {
+    const list = expFor(m);
+    const groups = {};
+    list.forEach(e => (groups[e.date] = groups[e.date] || []).push(e));
+    body = Object.keys(groups).sort().reverse().map(d => {
+      const t = sum(groups[d]);
+      return `<div class="sec">${dlabel(d)}<span style="margin-left:auto;text-transform:none;letter-spacing:0;color:var(--pink)">−${fmt(t)}</span></div><div class="glass list">${groups[d].map(expRow).join('')}</div>`;
+    }).join('') || '<div class="glass empty">Aucune dépense ponctuelle ce mois-ci.<br>Appuyez sur + pour en ajouter.</div>';
+    body = `<div class="glass tile t-purple" style="margin-bottom:6px">${tileHead('🧾', 'rgba(191,90,242,.25)', 'Total ponctuelles')}<div class="v" style="font-size:26px">${fmt(sum(list))}</div></div>` + body;
+  } else {
+    const all = S.fixed.slice().sort((a, b) => a.day - b.day);
+    body = `<div class="glass tile t-blue" style="margin-bottom:14px">${tileHead('📌', 'rgba(10,132,255,.25)', 'Total fixes · ' + mlabel(m))}<div class="v" style="font-size:26px">${fmt(sum(fixedFor(m)))}</div></div>` +
+      (all.length ? `<div class="glass list">${all.map(f => `<div class="item" data-a="editFixed" data-id="${f.id}">${catIco(f.cat)}<div class="mid"><b>${esc(f.name)}</b><span>Le ${f.day} de chaque mois · dès ${mlabel(f.from)}</span></div><div class="amt" style="margin-right:6px;${f.active ? '' : 'opacity:.4'}">${fmt(f.amount)}</div><button class="sw ${f.active ? 'on' : ''}" data-a="togFixed" data-id="${f.id}" aria-label="Actif"></button></div>`).join('')}</div>`
+        : '<div class="glass empty">Aucune charge fixe.<br>Ajoutez loyer, abonnements, crédits…</div>');
   }
   return `
-  <header class="top"><div><h1>Dépenses</h1><div class="sub">${ui.es==='p'?'Au quotidien':'Chaque mois'}</div></div><button class="round fill" data-a="${ui.es==='p'?'addExp':'addFixed'}">+</button></header>
-  <div class="seg"><button class="${ui.es==='p'?'on':''}" data-a="es" data-v="p">Ponctuelles</button><button class="${ui.es==='f'?'on':''}" data-a="es" data-v="f">Fixes</button></div>
-  ${monthSwitch(m,'mprev','mnext')}
+  <header class="top"><div><h1>Dépenses</h1><div class="sub">${ui.es === 'p' ? 'Au quotidien' : 'Chaque mois'}</div></div><button class="round fill" data-a="${ui.es === 'p' ? 'addExp' : 'addFixed'}">+</button></header>
+  <div class="seg"><button class="${ui.es === 'p' ? 'on' : ''}" data-a="es" data-v="p">Ponctuelles</button><button class="${ui.es === 'f' ? 'on' : ''}" data-a="es" data-v="f">Fixes</button></div>
+  ${monthSwitch(m, 'mprev', 'mnext')}
   ${body}`;
 }
 
-function viewPlan(){
-  const m=ui.pmonth,s=stats(m);
-  const plans=S.plans.filter(p=>p.month===m);
-  const row=p=>`<div class="item" data-a="editPlan" data-id="${p.id}">${catIco(p.cat)}<div class="mid"><b>${esc(p.name)}${p.kind==='ex'?'<span class="chip ex">EXCEPTIONNELLE</span>':''}</b><span>${(CATS[p.cat]||CATS.autre)[0]}${p.done?' · payée':''}</span></div><div class="amt ${p.done?'done':''}" style="margin-right:4px">${fmt(p.amount)}</div>${p.done?`<button class="undo" data-a="undo" data-id="${p.id}">Annuler</button>`:`<button class="pay" data-a="pay" data-id="${p.id}">Payer</button>`}</div>`;
-  const pr=plans.filter(p=>p.kind!=='ex'),ex=plans.filter(p=>p.kind==='ex');
-  const used=s.fx+s.ex+s.planned;
+function viewPlan() {
+  const m = ui.pmonth, s = stats(m);
+  const plans = S.plans.filter(p => p.month === m);
+  const row = p => `<div class="item" data-a="editPlan" data-id="${p.id}">${catIco(p.cat)}<div class="mid"><b>${esc(p.name)}${p.kind === 'ex' ? '<span class="chip ex">EXCEPTIONNELLE</span>' : ''}</b><span>${(CATS[p.cat] || CATS.autre)[0]}${p.done ? ' · payée' : ''}</span></div><div class="amt ${p.done ? 'done' : ''}" style="margin-right:4px">${fmt(p.amount)}</div>${p.done ? `<button class="undo" data-a="undo" data-id="${p.id}">Annuler</button>` : `<button class="pay" data-a="pay" data-id="${p.id}">Payer</button>`}</div>`;
+  const pr = plans.filter(p => p.kind !== 'ex'), ex = plans.filter(p => p.kind === 'ex');
+  const used = s.fx + s.ex + s.planned;
   return `
   <header class="top"><div><h1>Plan</h1><div class="sub">Anticiper les mois à venir</div></div><button class="round fill" data-a="addPlan">+</button></header>
-  ${monthSwitch(m,'pprev','pnext')}
+  ${monthSwitch(m, 'pprev', 'pnext')}
   <div class="glass hero t-orange">
     <div class="lbl">Reste projeté</div>
-    <div class="big ${s.projete<0?'neg':''}">${fmt(s.projete)}</div>
+    <div class="big ${s.projete < 0 ? 'neg' : ''}">${fmt(s.projete)}</div>
     <div class="sub">après charges fixes et dépenses prévues</div>
-    <div class="bar ${s.projete<0?'over':''}"><i style="width:${s.income>0?Math.min(100,used/s.income*100):100}%"></i></div>
-    <div class="row2"><span>Revenu ${S.incomes[m]!=null?'réel':'prévu'}</span><span data-a="pincome" style="color:var(--accent);font-weight:650;cursor:pointer">${fmt(s.income)} ✎</span></div>
+    <div class="bar ${s.projete < 0 ? 'over' : ''}"><i style="width:${s.income > 0 ? Math.min(100, used / s.income * 100) : 100}%"></i></div>
+    <div class="row2"><span>Revenu ${S.incomes[m] != null ? 'réel' : 'prévu'}</span><span data-a="pincome" style="color:var(--accent);font-weight:650;cursor:pointer">${fmt(s.income)} ✎</span></div>
   </div>
   <div class="grid">
-    <div class="glass tile t-blue">${tileHead('📌','rgba(10,132,255,.25)','Charges fixes')}<div class="v">${fmt(s.fx)}</div><div class="s">${fixedFor(m).length} récurrentes</div></div>
-    <div class="glass tile t-pink">${tileHead('🗓️','rgba(255,100,130,.25)','À prévoir')}<div class="v">${fmt(s.planned)}</div><div class="s">${plans.filter(p=>!p.done).length} en attente</div></div>
+    <div class="glass tile t-blue">${tileHead('📌', 'rgba(10,132,255,.25)', 'Charges fixes')}<div class="v">${fmt(s.fx)}</div><div class="s">${fixedFor(m).length} récurrentes</div></div>
+    <div class="glass tile t-pink">${tileHead('🗓️', 'rgba(255,100,130,.25)', 'À prévoir')}<div class="v">${fmt(s.planned)}</div><div class="s">${plans.filter(p => !p.done).length} en attente</div></div>
   </div>
   <div class="sec">Dépenses prévues</div>
-  <div class="glass list">${pr.map(row).join('')||'<div class="empty">Rien de prévu pour l’instant</div>'}</div>
+  <div class="glass list">${pr.map(row).join('') || '<div class="empty">Rien de prévu pour l’instant</div>'}</div>
   <div class="sec">Exceptionnelles</div>
-  <div class="glass list">${ex.map(row).join('')||'<div class="empty">Voyage, fête, réparation… ajoutez-les ici</div>'}</div>`;
+  <div class="glass list">${ex.map(row).join('') || '<div class="empty">Voyage, fête, réparation… ajoutez-les ici</div>'}</div>`;
 }
 
-function viewSet(){
-  const curTheme=S.settings.theme||'verre';
-  const themeCards=Object.entries(THEMES).map(([k,t])=>`
-    <button type="button" class="tcard ${curTheme===k?'on':''}" data-a="setTheme" data-v="${k}">
+function viewSet() {
+  const curTheme = S.settings.theme || 'verre';
+  const themeCards = Object.entries(THEMES).map(([k, t]) => `
+    <button type="button" class="tcard ${curTheme === k ? 'on' : ''}" data-a="setTheme" data-v="${k}">
       <span class="dot" style="background:${t.grad}"></span>
       <span>${t.name}</span>
     </button>
   `).join('');
 
   return `
-  <header class="top"><div><h1>Réglages</h1><div class="sub">Apparence, revenu et compte</div></div></header>
+  <header class="top"><div><h1>Réglages</h1><div class="sub">Apparence, revenu et synchronisation</div></div></header>
 
   <div class="sec">Apparence</div>
   <div class="glass t-purple" style="padding:16px">
-    ${tileHead('🎨','rgba(191,90,242,.25)','Thème de l’application')}
+    ${tileHead('🎨', 'rgba(191,90,242,.25)', 'Thème de l’application')}
     <div class="themes">${themeCards}</div>
-    <div class="note" style="margin-top:10px">Le thème choisi est synchronisé automatiquement sur tous tes appareils.</div>
+    <div class="note" style="margin-top:10px">Le thème choisi est enregistré dans Supabase et synchronisé sur tous vos appareils.</div>
   </div>
 
   <div class="sec">Revenu</div>
   <div class="glass t-green" style="padding:16px 16px 6px">
-    ${tileHead('💼','rgba(48,194,95,.25)','Paramètres financiers')}
+    ${tileHead('💼', 'rgba(48,194,95,.25)', 'Paramètres financiers')}
     <div class="f" style="margin-top:12px"><label>Revenu mensuel de base</label><input id="s_base" inputmode="decimal" value="${S.settings.base}"></div>
     <div class="f"><label>Devise</label><input id="s_cur" value="${esc(S.settings.cur)}" maxlength="6"></div>
     <div class="note" style="margin-bottom:10px">Le revenu de base sert à planifier. Pour un mois précis, touchez « Revenu » dans l’aperçu pour saisir le salaire réel.</div>
   </div>
 
-  <div class="sec">Synchronisation Supabase</div>
+  <div class="sec">Compte & Cloud Supabase</div>
   <div class="glass t-blue" style="padding:16px">
-    <div class="stat">☁️ ${esc(cloudStatus)}</div>
-    <div class="note" style="margin:4px 0 12px">Compte connecté : <b>${esc(currentUser?.email||'')}</b><br>Tes données sont enregistrées exclusivement dans le cloud.</div>
-    <button class="btn sec2" data-a="cloudRefresh">Actualiser depuis le cloud</button>
+    <div class="stat">☁️ Statut : ${esc(cloudStatus)}</div>
+    <div class="note" style="margin:4px 0 12px">Compte connecté : <b>${esc(currentUser?.email || '')}</b><br>Toutes vos données sont enregistrées automatiquement et exclusivement dans Supabase.</div>
+    <button class="btn sec2" data-a="cloudRefresh">Actualiser depuis Supabase</button>
     <button class="btn danger" data-a="logout">Se déconnecter</button>
   </div>
 
-  <div class="sec">Zone de danger</div>
+  <div class="sec">Réinitialisation</div>
   <div class="glass" style="padding:16px">
     <button class="btn danger" style="margin-top:0" data-a="reset">Réinitialiser toutes les données</button>
   </div>`;
 }
 
-/* ---------- rendu ---------- */
-const ICONS={
-  home:'<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>',
-  exp:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>',
-  plan:'<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
-  set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+/* =========================================================================
+   7. RENDU GLOBAL
+   ========================================================================= */
+const ICONS = {
+  home: '<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>',
+  exp: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><path d="M7 15h3"/></svg>',
+  plan: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+  set: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
-const TABS=[['home','Aperçu'],['exp','Dépenses'],['plan','Plan'],['set','Réglages']];
+const TABS = [['home', 'Aperçu'], ['exp', 'Dépenses'], ['plan', 'Plan'], ['set', 'Réglages']];
 
-function render(){
-  const nav=document.getElementById('nav');
-  if(!currentUser || !cloudReady){
-    nav.style.display='none';
-    document.getElementById('app').innerHTML=viewLogin();
-    const lf=document.getElementById('login_form');
-    if(lf)lf.onsubmit=e=>{e.preventDefault();signIn()};
+function render() {
+  const nav = document.getElementById('nav');
+  if (!currentUser || !cloudReady) {
+    nav.style.display = 'none';
+    document.getElementById('app').innerHTML = viewLogin();
+    const lf = document.getElementById('login_form');
+    if (lf) lf.onsubmit = handleSignIn;
     return;
   }
-  nav.style.display='flex';
-  document.body.dataset.tab=ui.tab;
+
+  nav.style.display = 'flex';
+  document.body.dataset.tab = ui.tab;
   applyTheme(S.settings.theme);
-  document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('');
-  document.getElementById('app').innerHTML={home:viewHome,exp:viewExp,plan:viewPlan,set:viewSet}[ui.tab]();
-  if(ui.tab==='set'){
-    document.getElementById('s_base').onchange=e=>{S.settings.base=num(e.target.value);save();render()};
-    document.getElementById('s_cur').onchange=e=>{S.settings.cur=e.target.value.trim()||'FCFA';save();render()};
+  document.getElementById('tabs').innerHTML = TABS.map(([k, l]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('');
+  document.getElementById('app').innerHTML = { home: viewHome, exp: viewExp, plan: viewPlan, set: viewSet }[ui.tab]();
+
+  if (ui.tab === 'set') {
+    document.getElementById('s_base').onchange = e => { S.settings.base = num(e.target.value); save(); render(); };
+    document.getElementById('s_cur').onchange = e => { S.settings.cur = e.target.value.trim() || 'FCFA'; save(); render(); };
   }
 }
 
-/* ---------- feuilles de saisie ---------- */
-const ov=document.getElementById('ov'),sh=document.getElementById('sheet');
-function closeSheet(){ov.classList.remove('open')}
-ov.addEventListener('click',e=>{if(e.target===ov)closeSheet()});
-function sheet(title,fields,onSave,extra){
-  sh.innerHTML=`<div class="grab"></div><h2>${title}</h2><form id="sf">${fields.map(f=>{
+/* =========================================================================
+   8. FEUILLES DE SAISIE (MODALES)
+   ========================================================================= */
+const ov = document.getElementById('ov'), sh = document.getElementById('sheet');
+function closeSheet() { ov.classList.remove('open'); }
+ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
+
+function sheet(title, fields, onSave, extra) {
+  sh.innerHTML = `<div class="grab"></div><h2>${title}</h2><form id="sf">${fields.map(f => {
     let inp;
-    if(f.t==='select')inp=`<select name="${f.k}">${f.o.map(([v,l])=>`<option value="${v}" ${v===f.v?'selected':''}>${l}</option>`).join('')}</select>`;
-    else inp=`<input name="${f.k}" type="${f.t==='num'?'text':f.t}" ${f.t==='num'?'inputmode="decimal"':''} value="${esc(f.v==null?'':f.v)}" placeholder="${esc(f.p||'')}" ${f.t==='number'?'inputmode="numeric" min="1" max="31"':''}>`;
-    return `<div class="f"><label>${f.l}</label>${inp}</div>`}).join('')}
+    if (f.t === 'select') inp = `<select name="${f.k}">${f.o.map(([v, l]) => `<option value="${v}" ${v === f.v ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+    else inp = `<input name="${f.k}" type="${f.t === 'num' ? 'text' : f.t}" ${f.t === 'num' ? 'inputmode="decimal"' : ''} value="${esc(f.v == null ? '' : f.v)}" placeholder="${esc(f.p || '')}" ${f.t === 'number' ? 'inputmode="numeric" min="1" max="31"' : ''}>`;
+    return `<div class="f"><label>${f.l}</label>${inp}</div>`;
+  }).join('')}
     <button class="btn" type="submit">Enregistrer</button>
-    ${extra?`<button class="btn danger" type="button" id="sx">${extra.label}</button>`:''}
+    ${extra ? `<button class="btn danger" type="button" id="sx">${extra.label}</button>` : ''}
     <button class="btn sec2" type="button" id="sc">Annuler</button></form>`;
   ov.classList.add('open');
-  document.getElementById('sc').onclick=closeSheet;
-  if(extra)document.getElementById('sx').onclick=()=>{extra.fn();save();closeSheet();render()};
-  document.getElementById('sf').onsubmit=e=>{e.preventDefault();
-    const o={};new FormData(e.target).forEach((v,k)=>o[k]=v);
-    if(onSave(o)===false)return;save();closeSheet();render();};
-}
-const catOpts=Object.entries(CATS).map(([k,v])=>[k,v[1]+' '+v[0]]);
-
-function sExp(e){
-  const isNew=!e;e=e||{date:today(),cat:'alimentation'};
-  sheet(isNew?'Nouvelle dépense':'Modifier la dépense',[
-    {k:'amount',l:'Montant',t:'num',v:e.amount||'',p:'0'},
-    {k:'name',l:'Libellé',t:'text',v:e.name||'',p:'Ex. Marché, carburant…'},
-    {k:'date',l:'Date',t:'date',v:e.date},
-    {k:'cat',l:'Catégorie',t:'select',o:catOpts,v:e.cat}
-  ],o=>{const a=num(o.amount);if(a<=0||!o.date)return false;
-    const r={amount:a,name:o.name.trim()||CATS[o.cat][0],date:o.date,cat:o.cat};
-    if(isNew)S.expenses.push(Object.assign({id:uid()},r));else Object.assign(e,r);
-  },isNew?null:{label:'Supprimer',fn:()=>{S.expenses=S.expenses.filter(x=>x.id!==e.id);
-    S.plans.forEach(p=>{if(p.expId===e.id){p.done=false;delete p.expId}})}});
-}
-function sFixed(f){
-  const isNew=!f;f=f||{day:1,cat:'logement',from:thisM(),active:true};
-  sheet(isNew?'Nouvelle charge fixe':'Modifier la charge',[
-    {k:'amount',l:'Montant mensuel',t:'num',v:f.amount||'',p:'0'},
-    {k:'name',l:'Libellé',t:'text',v:f.name||'',p:'Ex. Loyer, internet…'},
-    {k:'day',l:'Jour du mois',t:'number',v:f.day},
-    {k:'cat',l:'Catégorie',t:'select',o:catOpts,v:f.cat},
-    {k:'from',l:'À partir de',t:'month',v:f.from}
-  ],o=>{const a=num(o.amount);if(a<=0)return false;
-    const r={amount:a,name:o.name.trim()||CATS[o.cat][0],day:Math.min(31,Math.max(1,parseInt(o.day)||1)),cat:o.cat,from:o.from||thisM()};
-    if(isNew)S.fixed.push(Object.assign({id:uid(),active:true},r));else Object.assign(f,r);
-  },isNew?null:{label:'Supprimer',fn:()=>{S.fixed=S.fixed.filter(x=>x.id!==f.id)}});
-}
-function sPlan(p){
-  const isNew=!p;p=p||{kind:'pr',cat:'autre'};
-  sheet(isNew?'Nouvelle dépense prévue':'Modifier',[
-    {k:'amount',l:'Montant',t:'num',v:p.amount||'',p:'0'},
-    {k:'name',l:'Libellé',t:'text',v:p.name||'',p:'Ex. Billet de bus, mariage…'},
-    {k:'kind',l:'Type',t:'select',o:[['pr','Prévue'],['ex','Exceptionnelle']],v:p.kind},
-    {k:'cat',l:'Catégorie',t:'select',o:catOpts,v:p.cat}
-  ],o=>{const a=num(o.amount);if(a<=0)return false;
-    const r={amount:a,name:o.name.trim()||CATS[o.cat][0],kind:o.kind,cat:o.cat};
-    if(isNew)S.plans.push(Object.assign({id:uid(),month:ui.pmonth,done:false},r));else Object.assign(p,r);
-  },isNew?null:{label:'Supprimer',fn:()=>{if(p.expId)S.expenses=S.expenses.filter(x=>x.id!==p.expId);S.plans=S.plans.filter(x=>x.id!==p.id)}});
-}
-function sIncome(m){
-  sheet('Revenu · '+mlabel(m),[
-    {k:'v',l:'Salaire réel (vide = revenu de base)',t:'num',v:S.incomes[m]!=null?S.incomes[m]:'',p:String(S.settings.base)}
-  ],o=>{if(String(o.v).trim()==='')delete S.incomes[m];else S.incomes[m]=num(o.v);},
-  S.incomes[m]!=null?{label:'Revenir au revenu de base',fn:()=>{delete S.incomes[m]}}:null);
+  document.getElementById('sc').onclick = closeSheet;
+  if (extra) document.getElementById('sx').onclick = () => { extra.fn(); save(); closeSheet(); render(); };
+  document.getElementById('sf').onsubmit = e => {
+    e.preventDefault();
+    const o = {};
+    new FormData(e.target).forEach((v, k) => o[k] = v);
+    if (onSave(o) === false) return;
+    save();
+    closeSheet();
+    render();
+  };
 }
 
-/* ---------- actions ---------- */
-const find=(arr,id)=>arr.find(x=>x.id===id);
-document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-a]');if(!t)return;
-  const a=t.dataset.a,id=t.dataset.id,v=t.dataset.v;
-  if(a==='togFixed'){e.stopPropagation();const f=find(S.fixed,id);f.active=!f.active;save();render();return}
-  switch(a){
-    case 'tab':ui.tab=v;window.scrollTo(0,0);render();break;
-    case 'mprev':ui.month=addM(ui.month,-1);render();break;
-    case 'mnext':ui.month=addM(ui.month,1);render();break;
-    case 'pprev':ui.pmonth=addM(ui.pmonth,-1);render();break;
-    case 'pnext':ui.pmonth=addM(ui.pmonth,1);render();break;
-    case 'es':ui.es=v;render();break;
-    case 'addExp':sExp();break;
-    case 'editExp':sExp(find(S.expenses,id));break;
-    case 'addFixed':sFixed();break;
-    case 'editFixed':sFixed(find(S.fixed,id));break;
-    case 'addPlan':sPlan();break;
-    case 'editPlan':sPlan(find(S.plans,id));break;
-    case 'income':sIncome(ui.month);break;
-    case 'pincome':sIncome(ui.pmonth);break;
-    case 'pay':{e.stopPropagation();const p=find(S.plans,id);const d=p.month===thisM()?today():p.month+'-01';
-      const ex={id:uid(),amount:p.amount,name:p.name,date:d,cat:p.cat};S.expenses.push(ex);p.done=true;p.expId=ex.id;save();render();break}
-    case 'undo':{e.stopPropagation();const p=find(S.plans,id);S.expenses=S.expenses.filter(x=>x.id!==p.expId);p.done=false;delete p.expId;save();render();break}
-    case 'setTheme':if(THEMES[v]){S.settings.theme=v;save();render();toast('Thème « '+THEMES[v].name+' » activé')}break;
-    case 'cloudRefresh':loadFromSupabase().then(()=>toast('Données actualisées ✓'));break;
-    case 'logout':signOut();break;
-    case 'reset':if(confirm('Réinitialiser toutes les données dans le cloud ? Cette action est définitive.')){const curTheme=S.settings.theme;S=def();S.settings.theme=curTheme;save();render();toast('Données réinitialisées')}break;
+const catOpts = Object.entries(CATS).map(([k, v]) => [k, v[1] + ' ' + v[0]]);
+
+function sExp(e) {
+  const isNew = !e;
+  e = e || { date: today(), cat: 'alimentation' };
+  sheet(isNew ? 'Nouvelle dépense' : 'Modifier la dépense', [
+    { k: 'amount', l: 'Montant', t: 'num', v: e.amount || '', p: '0' },
+    { k: 'name', l: 'Libellé', t: 'text', v: e.name || '', p: 'Ex. Marché, carburant…' },
+    { k: 'date', l: 'Date', t: 'date', v: e.date },
+    { k: 'cat', l: 'Catégorie', t: 'select', o: catOpts, v: e.cat }
+  ], o => {
+    const a = num(o.amount);
+    if (a <= 0 || !o.date) return false;
+    const r = { amount: a, name: o.name.trim() || CATS[o.cat][0], date: o.date, cat: o.cat };
+    if (isNew) S.expenses.push(Object.assign({ id: uid() }, r));
+    else Object.assign(e, r);
+  }, isNew ? null : {
+    label: 'Supprimer',
+    fn: () => {
+      S.expenses = S.expenses.filter(x => x.id !== e.id);
+      S.plans.forEach(p => { if (p.expId === e.id) { p.done = false; delete p.expId; } });
+    }
+  });
+}
+
+function sFixed(f) {
+  const isNew = !f;
+  f = f || { day: 1, cat: 'logement', from: thisM(), active: true };
+  sheet(isNew ? 'Nouvelle charge fixe' : 'Modifier la charge', [
+    { k: 'amount', l: 'Montant mensuel', t: 'num', v: f.amount || '', p: '0' },
+    { k: 'name', l: 'Libellé', t: 'text', v: f.name || '', p: 'Ex. Loyer, internet…' },
+    { k: 'day', l: 'Jour du mois', t: 'number', v: f.day },
+    { k: 'cat', l: 'Catégorie', t: 'select', o: catOpts, v: f.cat },
+    { k: 'from', l: 'À partir de', t: 'month', v: f.from }
+  ], o => {
+    const a = num(o.amount);
+    if (a <= 0) return false;
+    const r = { amount: a, name: o.name.trim() || CATS[o.cat][0], day: Math.min(31, Math.max(1, parseInt(o.day) || 1)), cat: o.cat, from: o.from || thisM() };
+    if (isNew) S.fixed.push(Object.assign({ id: uid(), active: true }, r));
+    else Object.assign(f, r);
+  }, isNew ? null : { label: 'Supprimer', fn: () => { S.fixed = S.fixed.filter(x => x.id !== f.id); } });
+}
+
+function sPlan(p) {
+  const isNew = !p;
+  p = p || { kind: 'pr', cat: 'autre' };
+  sheet(isNew ? 'Nouvelle dépense prévue' : 'Modifier', [
+    { k: 'amount', l: 'Montant', t: 'num', v: p.amount || '', p: '0' },
+    { k: 'name', l: 'Libellé', t: 'text', v: p.name || '', p: 'Ex. Billet de bus, mariage…' },
+    { k: 'kind', l: 'Type', t: 'select', o: [['pr', 'Prévue'], ['ex', 'Exceptionnelle']], v: p.kind },
+    { k: 'cat', l: 'Catégorie', t: 'select', o: catOpts, v: p.cat }
+  ], o => {
+    const a = num(o.amount);
+    if (a <= 0) return false;
+    const r = { amount: a, name: o.name.trim() || CATS[o.cat][0], kind: o.kind, cat: o.cat };
+    if (isNew) S.plans.push(Object.assign({ id: uid(), month: ui.pmonth, done: false }, r));
+    else Object.assign(p, r);
+  }, isNew ? null : {
+    label: 'Supprimer',
+    fn: () => {
+      if (p.expId) S.expenses = S.expenses.filter(x => x.id !== p.expId);
+      S.plans = S.plans.filter(x => x.id !== p.id);
+    }
+  });
+}
+
+function sIncome(m) {
+  sheet('Revenu · ' + mlabel(m), [
+    { k: 'v', l: 'Salaire réel (vide = revenu de base)', t: 'num', v: S.incomes[m] != null ? S.incomes[m] : '', p: String(S.settings.base) }
+  ], o => {
+    if (String(o.v).trim() === '') delete S.incomes[m];
+    else S.incomes[m] = num(o.v);
+  }, S.incomes[m] != null ? { label: 'Revenir au revenu de base', fn: () => { delete S.incomes[m]; } } : null);
+}
+
+/* =========================================================================
+   9. GESTION DES ACTIONS UTILISATEUR
+   ========================================================================= */
+const find = (arr, id) => arr.find(x => x.id === id);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]');
+  if (!t) return;
+  const a = t.dataset.a, id = t.dataset.id, v = t.dataset.v;
+
+  if (a === 'togFixed') {
+    e.stopPropagation();
+    const f = find(S.fixed, id);
+    f.active = !f.active;
+    save();
+    render();
+    return;
+  }
+
+  switch (a) {
+    case 'tab': ui.tab = v; window.scrollTo(0, 0); render(); break;
+    case 'mprev': ui.month = addM(ui.month, -1); render(); break;
+    case 'mnext': ui.month = addM(ui.month, 1); render(); break;
+    case 'pprev': ui.pmonth = addM(ui.pmonth, -1); render(); break;
+    case 'pnext': ui.pmonth = addM(ui.pmonth, 1); render(); break;
+    case 'es': ui.es = v; render(); break;
+    case 'addExp': sExp(); break;
+    case 'editExp': sExp(find(S.expenses, id)); break;
+    case 'addFixed': sFixed(); break;
+    case 'editFixed': sFixed(find(S.fixed, id)); break;
+    case 'addPlan': sPlan(); break;
+    case 'editPlan': sPlan(find(S.plans, id)); break;
+    case 'income': sIncome(ui.month); break;
+    case 'pincome': sIncome(ui.pmonth); break;
+    case 'pay': {
+      e.stopPropagation();
+      const p = find(S.plans, id);
+      const d = p.month === thisM() ? today() : p.month + '-01';
+      const ex = { id: uid(), amount: p.amount, name: p.name, date: d, cat: p.cat };
+      S.expenses.push(ex);
+      p.done = true;
+      p.expId = ex.id;
+      save();
+      render();
+      break;
+    }
+    case 'undo': {
+      e.stopPropagation();
+      const p = find(S.plans, id);
+      S.expenses = S.expenses.filter(x => x.id !== p.expId);
+      p.done = false;
+      delete p.expId;
+      save();
+      render();
+      break;
+    }
+    case 'setTheme':
+      if (THEMES[v]) {
+        S.settings.theme = v;
+        save();
+        render();
+        toast('Thème « ' + THEMES[v].name + ' » activé');
+      }
+      break;
+    case 'cloudRefresh':
+      pullFromSupabase().then(() => toast('Données actualisées ✓'));
+      break;
+    case 'logout':
+      handleSignOut();
+      break;
+    case 'reset':
+      if (confirm('Réinitialiser toutes les données dans Supabase ? Cette action est définitive.')) {
+        const curTheme = S.settings.theme;
+        S = defaultState();
+        S.settings.theme = curTheme;
+        save();
+        render();
+        toast('Données réinitialisées');
+      }
+      break;
   }
 });
 
+/* Démarrage */
 initSupabase();
 })();
 </script>
