@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Budget">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#6c5ce7" id="meta-theme">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Budget</title>
@@ -423,7 +424,7 @@ nav.mobile-nav button{
   align-items:center;gap:2px;font-size:10px;font-weight:650;
 }
 nav.mobile-nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.85}
-nav.mobile-nav button.on{color:var(--accent);background:var(--field)}
+nav.mobile-nav button.on{color:var(--accent)}
 
 /* Sheet / Modal */
 #ov{
@@ -463,9 +464,99 @@ nav.mobile-nav button.on{color:var(--accent);background:var(--field)}
   max-width:90vw;text-align:center;background:var(--surface2);
 }
 #toast.show{transform:translate(-50%,0)}
+
+/* ===== Fluidité & animations ===== */
+button,.item,.tile,.cchip,.tcard,.seg button{touch-action:manipulation}
+.gv,.big,.tile .v,.amt,.cat .t,.row2,.split-preview{font-variant-numeric:tabular-nums}
+.item{transition:background .15s ease,transform .15s ease}
+.item:active{transform:scale(.99)}
+.cchip,.tcard,.seg button,.side-btn,.pay,.undo,.search-wrap input{
+  transition:background .22s ease,color .22s ease,border-color .22s ease,transform .16s ease,box-shadow .22s ease;
+}
+.pay:active,.undo:active,.cchip:active,.tcard:active{transform:scale(.95)}
+.tcard:hover{transform:translateY(-2px)}
+.sw{transition:background .25s ease}
+.sw::after{transition:transform .28s cubic-bezier(.2,.9,.25,1)}
+.bar i{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#toast{opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s ease}
+#toast.show{opacity:1}
+#ov{transition:opacity .28s ease,backdrop-filter .28s ease}
+#sheet .grab{position:relative}
+#sheet .grab::before{content:"";position:absolute;inset:-14px -48px}
+
+nav.mobile-nav .bar2{position:relative}
+nav.mobile-nav button{position:relative;z-index:1;transition:color .25s ease}
+nav.mobile-nav button svg{transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
+nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
+.ind{
+  position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:var(--field);z-index:0;
+  transition:transform .38s cubic-bezier(.2,.9,.25,1),width .38s cubic-bezier(.2,.9,.25,1);
+}
+
+/* Écran d'ouverture */
+#splash{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 38%,#1b2234 0%,#0b0e16 72%);
+  transition:opacity .5s ease,transform .5s cubic-bezier(.4,0,.2,1);
+}
+#splash.out{opacity:0;transform:scale(1.05);pointer-events:none}
+.sp-wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
+.sp-icon{
+  width:132px;height:132px;border-radius:30px;
+  filter:drop-shadow(0 22px 42px rgba(255,120,40,.3));
+  animation:spIn .65s cubic-bezier(.2,.9,.25,1) both;
+}
+.sp-ring{stroke-dasharray:83.33 100;stroke-dashoffset:83.33;animation:spDraw 1.05s .25s cubic-bezier(.45,.05,.2,1) forwards}
+.sp-dot{transform-box:fill-box;transform-origin:center;animation:spDot .5s 1.1s cubic-bezier(.2,1.5,.4,1) both}
+.sp-title{
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+  font-size:26px;font-weight:750;letter-spacing:-.5px;color:#f3f5fc;
+  animation:spUp .6s .85s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes spIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spDot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes spUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body data-tab="home" data-theme="verre">
+<div id="splash" role="presentation">
+  <div class="sp-wrap">
+    <svg class="sp-icon" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="spbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2430"/><stop offset="1" stop-color="#0a0c12"/></linearGradient>
+        <linearGradient id="spring" x1="0.8" y1="0.05" x2="0.1" y2="0.95"><stop offset="0" stop-color="#ffc442"/><stop offset=".5" stop-color="#ff9614"/><stop offset="1" stop-color="#ff375f"/></linearGradient>
+      </defs>
+      <rect width="200" height="200" fill="url(#spbg)"/>
+      <circle cx="100" cy="100" r="50.6" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="23"/>
+      <circle class="sp-ring" cx="100" cy="100" r="50.6" fill="none" stroke="url(#spring)" stroke-width="23" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 100)"/>
+      <circle class="sp-dot" cx="100" cy="100" r="9" fill="#fff"/>
+    </svg>
+    <div class="sp-title">Budget</div>
+  </div>
+</div>
+<script>
+(function(){
+  var t0=Date.now(),done=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var min=reduce?500:1750;
+  window.__hideSplash=function(){
+    if(done)return;done=true;
+    var s=document.getElementById('splash');if(!s)return;
+    setTimeout(function(){
+      s.classList.add('out');
+      try{window.dispatchEvent(new Event('splashout'))}catch(e){}
+      setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},650);
+    },Math.max(0,min-(Date.now()-t0)));
+  };
+  setTimeout(window.__hideSplash,5500);
+})();
+</script>
 <div class="shell">
   <aside class="sidebar" id="sidebar" style="display:none"></aside>
   <div class="main-col">
@@ -476,11 +567,11 @@ nav.mobile-nav button.on{color:var(--accent);background:var(--field)}
 <div id="ov"><div id="sheet"></div></div>
 <div id="toast" class="glass"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (function(){
-const SUPABASE_URL = 'https://ehgvdxcjqxvgnyqsqqrd.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_dIdL7UiHote-WjJ07X--3w_8hPkJr8G';
+const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
 
 const THEMES = {
   verre:  { name:'Studio Pastel',     grad:'linear-gradient(135deg,#6c5ce7,#38bdf8)', meta:'#6c5ce7' },
@@ -748,8 +839,8 @@ function viewLogin() {
       <div class="sub" style="text-align:center;margin-bottom:22px">Connexion à ton espace cloud sécurisé</div>
       ${cloudLoading ? '<div class="empty">Chargement en cours…</div>' : `
         <form id="login_form">
-          <div class="f"><label>Adresse e-mail</label><input id="auth_email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ton.email@exemple.com" value="${esc(lastEmail)}" required></div>
-          <div class="f"><label>Mot de passe</label><input id="auth_password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
+          <div class="f"><label for="auth_email">Adresse e-mail</label><input id="auth_email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ton.email@exemple.com" value="${esc(lastEmail)}" required></div>
+          <div class="f"><label for="auth_password">Mot de passe</label><input id="auth_password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
           <button class="btn" type="submit">Se connecter</button>
         </form>
         ${authError ? `<div class="err-box">${esc(authError)}</div>` : `<div class="note" style="text-align:center;margin-top:14px">${esc(cloudStatus)}</div>`}
@@ -760,7 +851,7 @@ function viewLogin() {
 
 const syncPill = () => `<div class="sync-badge"><span id="sync-dot" class="sync-dot ${syncState === 'busy' ? 'busy' : syncState === 'err' ? 'err' : ''}"></span><span id="sync-txt">${esc(cloudStatus)}</span></div>`;
 const catIco = c => { const k = CATS[c] || CATS.autre; return `<div class="ico" style="background:${k[2]}22">${k[1]}</div>`; };
-const monthSwitch = (m, p, n) => `<div class="glass mswitch"><button class="round" data-a="${p}">‹</button><b>${mlabel(m)}</b><button class="round" data-a="${n}">›</button></div>`;
+const monthSwitch = (m, p, n) => `<div class="glass mswitch"><button class="round" data-a="${p}" aria-label="Mois précédent">‹</button><b>${mlabel(m)}</b><button class="round" data-a="${n}" aria-label="Mois suivant">›</button></div>`;
 const tileHead = (ico, bg, label) => `<div class="th"><span class="ti" style="background:${bg}">${ico}</span><span class="lbl">${label}</span></div>`;
 const expRow = e => `<div class="item" data-a="editExp" data-id="${e.id}">${catIco(e.cat)}<div class="mid"><b>${esc(e.name)}</b><span>${(CATS[e.cat] || CATS.autre)[0]} · ${e.date.slice(8)}/${e.date.slice(5, 7)}</span></div><div class="amt out">−${fmt(e.amount)}</div></div>`;
 
@@ -862,7 +953,7 @@ function viewExp() {
       || `<div class="glass empty">${allMonth.length ? 'Aucun résultat pour ce filtre.' : 'Aucune dépense ponctuelle ce mois-ci.'}</div>`;
     body = `
       <div class="toolbar">
-        <div class="search-wrap"><input id="exp_search" type="search" placeholder="Rechercher une dépense…" value="${esc(ui.search)}">${ui.search ? '<button type="button" class="search-clear" data-a="clearSearch">✕</button>' : ''}</div>
+        <div class="search-wrap"><input id="exp_search" type="search" aria-label="Rechercher une dépense" placeholder="Rechercher une dépense…" value="${esc(ui.search)}">${ui.search ? '<button type="button" class="search-clear" data-a="clearSearch" aria-label="Effacer la recherche">✕</button>' : ''}</div>
         <div class="cat-chips">${chips}</div>
       </div>
       <div class="glass tile t-purple" style="margin-bottom:6px">${tileHead('🧾', 'rgba(124,93,250,.16)', ui.catFilter === 'all' && !q ? 'Total ponctuelles' : 'Total filtré')}<div class="v" style="font-size:26px">${fmt(sum(list))}</div></div>` + groupedHtml;
@@ -873,7 +964,7 @@ function viewExp() {
         : '<div class="glass empty">Aucune charge fixe enregistrée.</div>');
   }
   return `
-  <header class="top"><div class="top-left"><h1>Dépenses</h1><div class="sub">${ui.es === 'p' ? 'Au quotidien' : 'Chaque mois'}</div></div><button class="round fill" data-a="${ui.es === 'p' ? 'addExp' : 'addFixed'}">+</button></header>
+  <header class="top"><div class="top-left"><h1>Dépenses</h1><div class="sub">${ui.es === 'p' ? 'Au quotidien' : 'Chaque mois'}</div></div><button class="round fill" data-a="${ui.es === 'p' ? 'addExp' : 'addFixed'}" aria-label="Ajouter">+</button></header>
   <div class="seg"><button class="${ui.es === 'p' ? 'on' : ''}" data-a="es" data-v="p">Ponctuelles</button><button class="${ui.es === 'f' ? 'on' : ''}" data-a="es" data-v="f">Fixes</button></div>
   ${monthSwitch(m, 'mprev', 'mnext')}
   ${body}`;
@@ -884,7 +975,7 @@ function viewPlan() {
   const row = p => `<div class="item" data-a="editPlan" data-id="${p.id}">${catIco(p.cat)}<div class="mid"><b>${esc(p.name)}${p.kind === 'ex' ? '<span class="chip ex">EXCEPTIONNELLE</span>' : ''}</b><span>${(CATS[p.cat] || CATS.autre)[0]}${p.done ? ' · payée' : ''}</span></div><div class="amt ${p.done ? 'done' : ''}" style="margin-right:4px">${fmt(p.amount)}</div>${p.done ? `<button class="undo" data-a="undo" data-id="${p.id}">Annuler</button>` : `<button class="pay" data-a="pay" data-id="${p.id}">Payer</button>`}</div>`;
   const pr = plans.filter(p => p.kind !== 'ex'), ex = plans.filter(p => p.kind === 'ex'), used = s.fx + s.ex + s.planned;
   return `
-  <header class="top"><div class="top-left"><h1>Plan</h1><div class="sub">Anticiper les mois à venir</div></div><button class="round fill" data-a="addPlan">+</button></header>
+  <header class="top"><div class="top-left"><h1>Plan</h1><div class="sub">Anticiper les mois à venir</div></div><button class="round fill" data-a="addPlan" aria-label="Ajouter une dépense prévue">+</button></header>
   ${monthSwitch(m, 'pprev', 'pnext')}
   <div class="home-top-grid">
     <div class="glass hero t-orange">
@@ -919,7 +1010,7 @@ function viewSave() {
     return `<div class="item" data-a="editSavingEntry" data-id="${e.id}"><div class="ico" style="background:${e.type === 'close' ? 'rgba(34,181,115,.16)' : isOut ? 'rgba(240,72,91,.15)' : 'rgba(20,184,166,.16)'}">${e.type === 'close' ? '🏁' : isOut ? '📤' : '💰'}</div><div class="mid"><b>${esc(e.note || 'Mouvement épargne')}</b><span>${dlabel(e.date)}</span></div><div class="amt ${isOut ? 'out' : 'in'}">${isOut ? '−' : '+'}${fmt(e.amount)}</div></div>`;
   }).join('');
   return `
-  <header class="top"><div class="top-left"><h1>Épargne</h1><div class="sub">Coffre cumulé & reports mensuels</div></div><button class="round fill" data-a="addSavingManual">+</button></header>
+  <header class="top"><div class="top-left"><h1>Épargne</h1><div class="sub">Coffre cumulé & reports mensuels</div></div><button class="round fill" data-a="addSavingManual" aria-label="Ajouter à l’épargne">+</button></header>
   <div class="glass hero t-teal">
     <div class="lbl">Épargne totale cumulée</div>
     <div class="big ${total < 0 ? 'neg' : ''}">${fmt(total)}</div>
@@ -944,7 +1035,7 @@ function viewSet() {
       <div class="sec">Apparence</div>
       <div class="glass t-purple" style="padding:18px">${tileHead('🎨', 'rgba(124,93,250,.16)', 'Thème de l’application')}<div class="themes">${themeCards}</div></div>
       <div class="sec">Revenu</div>
-      <div class="glass t-green" style="padding:18px 18px 8px">${tileHead('💼', 'rgba(34,181,115,.16)', 'Paramètres financiers')}<div class="f" style="margin-top:12px"><label>Revenu mensuel de base</label><input id="s_base" inputmode="decimal" value="${S.settings.base}"></div><div class="f"><label>Devise</label><input id="s_cur" value="${esc(S.settings.cur)}" maxlength="6"></div></div>
+      <div class="glass t-green" style="padding:18px 18px 8px">${tileHead('💼', 'rgba(34,181,115,.16)', 'Paramètres financiers')}<div class="f" style="margin-top:12px"><label for="s_base">Revenu mensuel de base</label><input id="s_base" inputmode="decimal" value="${S.settings.base}"></div><div class="f"><label for="s_cur">Devise</label><input id="s_cur" value="${esc(S.settings.cur)}" maxlength="6"></div></div>
     </div>
     <div>
       <div class="sec">Compte & Cloud Supabase</div>
@@ -964,7 +1055,7 @@ const ICONS = {
 };
 const TABS = [['home', 'Aperçu'], ['exp', 'Dépenses'], ['plan', 'Plan'], ['save', 'Épargne'], ['set', 'Réglages']];
 
-function render() {
+function renderCore() {
   const nav = document.getElementById('nav'), sidebar = document.getElementById('sidebar');
   if (!currentUser || !cloudReady) {
     nav.style.display = 'none'; sidebar.style.display = 'none';
@@ -973,16 +1064,27 @@ function render() {
     if (lf) lf.onsubmit = handleSignIn;
     return;
   }
-  nav.style.display = 'flex'; sidebar.style.display = 'flex';
+  nav.style.display = 'flex'; sidebar.style.display = '';
   document.body.dataset.tab = ui.tab; applyTheme(S.settings.theme);
 
-  sidebar.innerHTML = `
+  if (!sidebar.dataset.built) {
+    sidebar.innerHTML = `
     <div class="brand"><div class="brand-badge">💳</div><div><b>Budget</b><span>Cloud & Plein écran</span></div></div>
     <button class="side-cta" data-a="addExp">+ Nouvelle dépense</button>
-    <div class="side-nav">${TABS.map(([k, l]) => `<button class="side-btn ${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>
-    <div class="side-foot"><div><b>${esc(currentUser?.email || '')}</b></div><div style="margin-top:4px">${esc(cloudStatus)}</div></div>`;
+    <div class="side-nav">${TABS.map(([k, l]) => `<button class="side-btn" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>
+    <div class="side-foot" id="side-foot"></div>`;
+    sidebar.dataset.built = '1';
+  }
+  sidebar.querySelectorAll('.side-btn').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
+  document.getElementById('side-foot').innerHTML = `<div><b>${esc(currentUser?.email || '')}</b></div><div style="margin-top:4px">${esc(cloudStatus)}</div>`;
 
-  document.getElementById('tabs').innerHTML = TABS.map(([k, l]) => `<button class="${ui.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('');
+  const tabsEl = document.getElementById('tabs');
+  if (!tabsEl.dataset.built) {
+    tabsEl.innerHTML = '<span class="ind" id="ind"></span>' + TABS.map(([k, l]) => `<button data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('');
+    tabsEl.dataset.built = '1';
+  }
+  tabsEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === ui.tab));
+  requestAnimationFrame(moveInd);
   document.getElementById('app').innerHTML = { home: viewHome, exp: viewExp, plan: viewPlan, save: viewSave, set: viewSet }[ui.tab]();
 
   if (ui.tab === 'exp' && ui.es === 'p') {
@@ -1009,9 +1111,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classLi
 function sheet(title, fields, onSave, extra) {
   sh.innerHTML = `<div class="grab"></div><h2>${title}</h2><form id="sf">${fields.map(f => {
     const inp = f.t === 'select'
-      ? `<select name="${f.k}">${f.o.map(([v, l]) => `<option value="${v}" ${v === f.v ? 'selected' : ''}>${l}</option>`).join('')}</select>`
-      : `<input name="${f.k}" type="${f.t === 'num' ? 'text' : f.t}" ${f.t === 'num' ? 'inputmode="decimal"' : ''} value="${esc(f.v == null ? '' : f.v)}" placeholder="${esc(f.p || '')}" ${f.t === 'number' ? 'inputmode="numeric" min="1" max="31"' : ''}>`;
-    return `<div class="f"><label>${f.l}</label>${inp}</div>`;
+      ? `<select id="fld_${f.k}" name="${f.k}">${f.o.map(([v, l]) => `<option value="${v}" ${v === f.v ? 'selected' : ''}>${l}</option>`).join('')}</select>`
+      : `<input id="fld_${f.k}" name="${f.k}" type="${f.t === 'num' ? 'text' : f.t}" ${f.t === 'num' ? 'inputmode="decimal"' : ''} value="${esc(f.v == null ? '' : f.v)}" placeholder="${esc(f.p || '')}" ${f.t === 'number' ? 'inputmode="numeric" min="1" max="31"' : ''}>`;
+    return `<div class="f"><label for="fld_${f.k}">${f.l}</label>${inp}</div>`;
   }).join('')}<button class="btn" type="submit">Enregistrer</button>${extra ? `<button class="btn danger" type="button" id="sx">${extra.label}</button>` : ''}<button class="btn sec2" type="button" id="sc">Annuler</button></form>`;
   ov.classList.add('open');
   document.getElementById('sc').onclick = closeSheet;
@@ -1026,7 +1128,7 @@ function sCloseMonth(m) {
   const st = stats(m), nextM = addM(m, 1), prevClosed = S.closedMonths[m], catSav = plannedMonthlySavings(m);
   const defaultSav = prevClosed ? prevClosed.savedAmount : (catSav > 0 ? catSav : (st.reste > 0 ? Math.round(st.reste / 2) : 0));
   const defaultRoll = prevClosed ? prevClosed.rolloverAmount : (st.reste > 0 ? Math.max(0, st.reste - (catSav > 0 ? 0 : defaultSav)) : st.reste);
-  sh.innerHTML = `<div class="grab"></div><h2>Clôturer ${mlabel(m)}</h2><div class="note" style="margin-bottom:12px">Reste disponible en fin de mois : <b>${fmt(st.reste)}</b></div><form id="cf"><div class="f"><label>Montant validé vers le coffre Épargne</label><input id="c_sav" name="sav" type="text" inputmode="decimal" value="${defaultSav}"></div><div class="f"><label>Montant reporté sur ${mlabel(nextM)}</label><input id="c_roll" name="roll" type="text" inputmode="decimal" value="${defaultRoll}"></div><div class="split-preview"><div><span>Nouveau total Épargne</span><b id="prev_sav" style="color:var(--green)">${fmt(savingsTotal() - (prevClosed ? prevClosed.savedAmount : 0) + defaultSav)}</b></div><div><span>Disponible ${mlabel(nextM)}</span><b id="prev_next" style="color:var(--accent)">${fmt(baseIncomeFor(nextM) + defaultRoll)}</b></div></div><button class="btn" type="submit">Valider et clôturer le mois</button>${prevClosed ? `<button class="btn danger" type="button" id="c_reopen">Annuler la clôture</button>` : ''}<button class="btn sec2" type="button" id="c_cancel">Fermer</button></form>`;
+  sh.innerHTML = `<div class="grab"></div><h2>Clôturer ${mlabel(m)}</h2><div class="note" style="margin-bottom:12px">Reste disponible en fin de mois : <b>${fmt(st.reste)}</b></div><form id="cf"><div class="f"><label for="c_sav">Montant validé vers le coffre Épargne</label><input id="c_sav" name="sav" type="text" inputmode="decimal" value="${defaultSav}"></div><div class="f"><label for="c_roll">Montant reporté sur ${mlabel(nextM)}</label><input id="c_roll" name="roll" type="text" inputmode="decimal" value="${defaultRoll}"></div><div class="split-preview"><div><span>Nouveau total Épargne</span><b id="prev_sav" style="color:var(--green)">${fmt(savingsTotal() - (prevClosed ? prevClosed.savedAmount : 0) + defaultSav)}</b></div><div><span>Disponible ${mlabel(nextM)}</span><b id="prev_next" style="color:var(--accent)">${fmt(baseIncomeFor(nextM) + defaultRoll)}</b></div></div><button class="btn" type="submit">Valider et clôturer le mois</button>${prevClosed ? `<button class="btn danger" type="button" id="c_reopen">Annuler la clôture</button>` : ''}<button class="btn sec2" type="button" id="c_cancel">Fermer</button></form>`;
   ov.classList.add('open');
   const savInp = document.getElementById('c_sav'), rollInp = document.getElementById('c_roll');
   const refresh = () => {
@@ -1117,15 +1219,15 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-a]');
   if (!t) return;
   const a = t.dataset.a, id = t.dataset.id, v = t.dataset.v;
-  if (a === 'togFixed') { e.stopPropagation(); const f = find(S.fixed, id); f.active = !f.active; save(); render(); return; }
+  if (a === 'togFixed') { e.stopPropagation(); const f = find(S.fixed, id); f.active = !f.active; t.classList.toggle('on', f.active); save(); setTimeout(render, 260); return; }
   switch (a) {
-    case 'tab': ui.tab = v; document.querySelector('.main-col')?.scrollTo(0, 0); window.scrollTo(0, 0); render(); break;
-    case 'mprev': ui.month = addM(ui.month, -1); render(); break;
-    case 'mnext': ui.month = addM(ui.month, 1); render(); break;
-    case 'pprev': ui.pmonth = addM(ui.pmonth, -1); render(); break;
-    case 'pnext': ui.pmonth = addM(ui.pmonth, 1); render(); break;
-    case 'es': ui.es = v; render(); break;
-    case 'catFilter': ui.catFilter = v; render(); break;
+    case 'tab': { const changed = ui.tab !== v; ui.tab = v; document.querySelector('.main-col')?.scrollTo(0, 0); window.scrollTo(0, 0); animNext = changed ? 'tab' : null; render(); break; }
+    case 'mprev': ui.month = addM(ui.month, -1); animNext = 'prev'; render(); break;
+    case 'mnext': ui.month = addM(ui.month, 1); animNext = 'next'; render(); break;
+    case 'pprev': ui.pmonth = addM(ui.pmonth, -1); animNext = 'prev'; render(); break;
+    case 'pnext': ui.pmonth = addM(ui.pmonth, 1); animNext = 'next'; render(); break;
+    case 'es': ui.es = v; animNext = 'soft'; render(); break;
+    case 'catFilter': ui.catFilter = v; animNext = 'soft'; render(); break;
     case 'clearSearch': ui.search = ''; render(); break;
     case 'addExp': sExp(); break;
     case 'editExp': sExp(find(S.expenses, id)); break;
@@ -1149,7 +1251,115 @@ document.addEventListener('click', e => {
   }
 });
 
-initSupabase();
+/* ===== Fluidité : transitions, écran d'ouverture, gestes ===== */
+const reduceMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let animNext = null, pendingEnter = null, lastView = null, countToken = 0;
+const splashActive = () => { const s = document.getElementById('splash'); return !!s && !s.classList.contains('out'); };
+
+function moveInd() {
+  const bar = document.getElementById('tabs'), ind = document.getElementById('ind');
+  if (!bar || !ind) return;
+  const b = bar.querySelector('button.on');
+  if (!b || !b.offsetWidth) return;
+  const first = !ind.dataset.ready;
+  if (first) ind.style.transition = 'none';
+  ind.style.width = b.offsetWidth + 'px';
+  ind.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+  if (first) { void ind.offsetWidth; ind.dataset.ready = '1'; requestAnimationFrame(() => { ind.style.transition = ''; }); }
+}
+window.addEventListener('resize', () => { const ind = document.getElementById('ind'); if (ind) ind.dataset.ready = ''; moveInd(); });
+
+function countUp(el, delay) {
+  const txt = el.textContent;
+  const m = txt.match(/^([−-]?)(\d(?:[\d\s  ]*\d)?)(.*)$/);
+  if (!m) return;
+  const target = parseInt(m[2].replace(/[\s  ]/g, ''), 10);
+  if (!isFinite(target) || target < 100) return;
+  const sign = m[1], suffix = m[3], dur = 850, tok = countToken, t0 = performance.now() + delay;
+  el.textContent = sign + '0' + suffix;
+  const step = now => {
+    if (tok !== countToken || !el.isConnected) return;
+    const p = Math.min(1, Math.max(0, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = p >= 1 ? txt : sign + Math.round(target * e).toLocaleString('fr-FR').replace(/[  ]/g, ' ') + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function playEnter(kind) {
+  const app = document.getElementById('app');
+  if (!app || reduceMotion() || !app.animate) return;
+  countToken++;
+  const skip = kind === 'tab' ? '' : 'header.top,.mswitch,.seg,.toolbar';
+  const targets = [];
+  const walk = el => [...el.children].forEach(c => {
+    if (skip && c.matches(skip)) return;
+    if (c.matches('.home-top-grid,.home-bottom-grid,.settings-grid,.grid')) walk(c); else targets.push(c);
+  });
+  walk(app);
+  const soft = kind === 'soft', ease = 'cubic-bezier(.2,.8,.2,1)';
+  targets.forEach((el, i) => {
+    const from = kind === 'tab' ? 'translateY(16px) scale(.985)' : soft ? 'translateY(8px)' : 'translateX(' + (kind === 'next' ? 24 : -24) + 'px)';
+    el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: soft ? 300 : 460, delay: Math.min(i, 9) * (soft ? 25 : 45), easing: ease, fill: 'backwards' });
+  });
+  if (soft) return;
+  app.querySelectorAll('.gwrap svg path').forEach((p, i) => p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 200 + i * 18, easing: 'ease-out', fill: 'backwards' }));
+  app.querySelectorAll('.bar i,.cat .b i').forEach((el, i) => {
+    const w = el.style.width; if (!w) return;
+    el.animate([{ width: '0%' }, { width: w }], { duration: 900, delay: 250 + i * 45, easing: ease, fill: 'backwards' });
+  });
+  app.querySelectorAll('.gv,.big,.tile .v').forEach(el => countUp(el, 250));
+}
+
+function afterRender() {
+  const view = (currentUser && cloudReady) ? 'app' : 'login';
+  if (view !== lastView) { lastView = view; animNext = 'tab'; }
+  if (!cloudLoading && window.__hideSplash) window.__hideSplash();
+  if (animNext) {
+    const k = animNext; animNext = null;
+    if (splashActive()) { if (k === 'tab') pendingEnter = 'tab'; } else playEnter(k);
+  }
+}
+function render() { renderCore(); afterRender(); }
+window.addEventListener('splashout', () => { if (pendingEnter) { const k = pendingEnter; pendingEnter = null; playEnter(k); } });
+
+/* Glisser vers le bas pour fermer la fenêtre de saisie */
+let sheetDrag = null;
+sh.addEventListener('touchstart', e => {
+  if (window.innerWidth >= 1024 || !e.target.closest('.grab,h2')) return;
+  sheetDrag = { y: e.touches[0].clientY, dy: 0 }; sh.style.transition = 'none';
+}, { passive: true });
+sh.addEventListener('touchmove', e => {
+  if (!sheetDrag) return;
+  sheetDrag.dy = Math.max(0, e.touches[0].clientY - sheetDrag.y);
+  sh.style.transform = 'translateY(' + sheetDrag.dy + 'px)';
+}, { passive: true });
+sh.addEventListener('touchend', () => {
+  if (!sheetDrag) return;
+  const dy = sheetDrag.dy; sheetDrag = null; sh.style.transition = '';
+  if (dy > 110) closeSheet();
+  sh.style.transform = '';
+});
+
+/* Glisser à gauche / droite pour changer de mois */
+let swipe = null;
+const appEl = document.getElementById('app');
+appEl.addEventListener('touchstart', e => {
+  if (ov.classList.contains('open') || e.touches.length !== 1 || e.target.closest('.cat-chips,input,select,textarea')) { swipe = null; return; }
+  swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+}, { passive: true });
+appEl.addEventListener('touchend', e => {
+  if (!swipe) return;
+  const t = e.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y, dt = Date.now() - swipe.t;
+  swipe = null;
+  if (Math.abs(dx) < 80 || Math.abs(dy) > 45 || Math.abs(dx) < Math.abs(dy) * 2 || dt > 600) return;
+  if (!['home', 'exp', 'plan'].includes(ui.tab)) return;
+  const next = dx < 0;
+  if (ui.tab === 'plan') ui.pmonth = addM(ui.pmonth, next ? 1 : -1); else ui.month = addM(ui.month, next ? 1 : -1);
+  animNext = next ? 'next' : 'prev'; render();
+});
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSupabase); else initSupabase();
 })();
 </script>
 </body>
