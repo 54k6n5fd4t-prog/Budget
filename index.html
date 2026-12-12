@@ -494,6 +494,13 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
   transition:transform .38s cubic-bezier(.2,.9,.25,1),width .38s cubic-bezier(.2,.9,.25,1);
 }
 
+/* Icône de l'app : connexion et menu latéral */
+.auth-logo{background:none;font-size:0;width:76px;height:76px;border-radius:23px;filter:drop-shadow(0 14px 26px rgba(255,120,40,.3))}
+.auth-logo svg,.brand-badge svg{display:block;width:100%;height:100%}
+.auth-logo svg{border-radius:23px}
+.brand-badge{background:none;box-shadow:0 10px 24px -8px rgba(255,120,40,.4);overflow:hidden}
+.brand-badge svg{border-radius:14px}
+
 /* Écran d'ouverture */
 #splash{
   position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
@@ -580,6 +587,8 @@ const THEMES = {
   sunset: { name:'Coucher de soleil', grad:'linear-gradient(135deg,#ea580c,#ec4899)', meta:'#ea580c' },
   nuit:   { name:'Nuit',              grad:'linear-gradient(135deg,#312e81,#0f172a)', meta:'#0c1021' }
 };
+
+const appIcon = p => `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="${p}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2430"/><stop offset="1" stop-color="#0a0c12"/></linearGradient><linearGradient id="${p}ring" x1="0.8" y1="0.05" x2="0.1" y2="0.95"><stop offset="0" stop-color="#ffc442"/><stop offset=".5" stop-color="#ff9614"/><stop offset="1" stop-color="#ff375f"/></linearGradient></defs><rect width="200" height="200" fill="url(#${p}bg)"/><circle cx="100" cy="100" r="50.6" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="23"/><circle cx="100" cy="100" r="50.6" fill="none" stroke="url(#${p}ring)" stroke-width="23" stroke-linecap="round" pathLength="100" stroke-dasharray="83.33 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="9" fill="#fff"/></svg>`;
 
 const CATS = {
   logement:['Logement','🏠','#5e8bff'],
@@ -834,7 +843,7 @@ function viewLogin() {
   return `
   <div class="auth-wrap">
     <div class="glass auth-card t-blue">
-      <div class="auth-logo">💳</div>
+      <div class="auth-logo">${appIcon('lg')}</div>
       <h1 style="text-align:center;font-size:28px;margin-bottom:6px">Budget</h1>
       <div class="sub" style="text-align:center;margin-bottom:22px">Connexion à ton espace cloud sécurisé</div>
       ${cloudLoading ? '<div class="empty">Chargement en cours…</div>' : `
@@ -1069,7 +1078,7 @@ function renderCore() {
 
   if (!sidebar.dataset.built) {
     sidebar.innerHTML = `
-    <div class="brand"><div class="brand-badge">💳</div><div><b>Budget</b><span>Cloud & Plein écran</span></div></div>
+    <div class="brand"><div class="brand-badge">${appIcon('sb')}</div><div><b>Budget</b><span>Cloud & Plein écran</span></div></div>
     <button class="side-cta" data-a="addExp">+ Nouvelle dépense</button>
     <div class="side-nav">${TABS.map(([k, l]) => `<button class="side-btn" data-a="tab" data-v="${k}">${ICONS[k]}<span>${l}</span></button>`).join('')}</div>
     <div class="side-foot" id="side-foot"></div>`;
