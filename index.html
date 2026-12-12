@@ -494,6 +494,12 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
   transition:transform .38s cubic-bezier(.2,.9,.25,1),width .38s cubic-bezier(.2,.9,.25,1);
 }
 
+/* Connexion centrée (pas de colonne de menu) & jauge flat */
+.ok-box{margin-top:14px;padding:11px 13px;border-radius:14px;background:rgba(34,181,115,.15);color:var(--green);font-size:13px;line-height:1.45;text-align:center;font-weight:600}
+.auth-card .seg{margin-bottom:18px}
+.shell.no-side{grid-template-columns:1fr}
+.gwrap svg{filter:none}
+
 /* Icône de l'app : connexion et menu latéral */
 .auth-logo{background:none;font-size:0;width:76px;height:76px;border-radius:23px;filter:drop-shadow(0 14px 26px rgba(255,120,40,.3))}
 .auth-logo svg,.brand-badge svg{display:block;width:100%;height:100%}
@@ -577,8 +583,8 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (function(){
-const SUPABASE_URL = 'https://ehgvdxcjqxvgnyqsqqrd.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_dIdL7UiHote-WjJ07X--3w_8hPkJr8G';
+const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
 
 const THEMES = {
   verre:  { name:'Studio Pastel',     grad:'linear-gradient(135deg,#6c5ce7,#38bdf8)', meta:'#6c5ce7' },
@@ -644,6 +650,7 @@ function applyTheme(themeKey) {
 
 let sb = null, currentUser = null, cloudReady = false, cloudLoading = true;
 let cloudStatus = 'Initialisation…', authError = '', lastEmail = '';
+let authMode = 'signin', authInfo = '';
 let syncState = 'ok', syncTimer = null, syncBusy = false, syncQueued = false;
 
 const isConfigured = () => Boolean(
@@ -699,7 +706,7 @@ async function pullFromSupabase() {
       S = defaultState();
       const { error: upErr } = await sb.from('budget_data').upsert({ user_id: currentUser.id, state: S, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
       if (upErr) throw upErr;
-      cloudStatus = 'Espace cloud créé';
+      cloudStatus = 'Espace cloud créé'; toast('Bienvenue ! Ton espace est prêt ✨');
     }
     applyTheme(S.settings.theme); cloudReady = true; syncState = 'ok';
   } catch (err) {
@@ -745,7 +752,7 @@ async function handleSignIn(e) {
   e.preventDefault();
   const email = (document.getElementById('auth_email')?.value || '').trim().toLowerCase();
   const password = document.getElementById('auth_password')?.value || '';
-  lastEmail = email; authError = '';
+  lastEmail = email; authError = ''; authInfo = '';
   if (!sb) { authError = 'Configure SUPABASE_URL et SUPABASE_ANON_KEY dans le code.'; toast(authError); render(); return; }
   if (!email || !password) { authError = 'Saisis ton e-mail et ton mot de passe.'; toast(authError); render(); return; }
   cloudLoading = true; render();
@@ -755,6 +762,33 @@ async function handleSignIn(e) {
     authError = 'Échec (' + (error?.status || 'auth') + ') : ' + (error?.message || 'identifiants invalides');
     toast(authError); render();
   }
+}
+
+async function handleSignUp(e) {
+  e.preventDefault();
+  const email = (document.getElementById('auth_email')?.value || '').trim().toLowerCase();
+  const password = document.getElementById('auth_password')?.value || '';
+  const confirm = document.getElementById('auth_password2')?.value || '';
+  lastEmail = email; authError = ''; authInfo = '';
+  if (!sb) { authError = 'Configure SUPABASE_URL et SUPABASE_ANON_KEY dans le code.'; toast(authError); render(); return; }
+  if (!email || !password) { authError = 'Saisis ton e-mail et choisis un mot de passe.'; toast(authError); render(); return; }
+  if (password.length < 8) { authError = 'Le mot de passe doit contenir au moins 8 caractères.'; toast(authError); render(); return; }
+  if (password !== confirm) { authError = 'Les deux mots de passe ne correspondent pas.'; toast(authError); render(); return; }
+  cloudLoading = true; render();
+  const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+  if (error) {
+    cloudLoading = false;
+    authError = 'Inscription impossible : ' + (error.message || 'erreur inconnue');
+    toast(authError); render(); return;
+  }
+  if (data && data.session) return;
+  cloudLoading = false;
+  if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    authMode = 'signin'; authError = 'Un compte existe déjà avec cet e-mail : connecte-toi.';
+  } else {
+    authMode = 'signin'; authInfo = 'Compte créé ! Ouvre l’e-mail de confirmation envoyé à ' + email + ', clique sur le lien, puis connecte-toi.';
+  }
+  render();
 }
 
 async function handleSignOut() {
@@ -824,35 +858,41 @@ function reopenMonth(m) {
 }
 
 function gauge(ratio) {
-  const N = 32, cx = 150, cy = 150, r = 120, gap = 2.4;
+  const N = 20, cx = 150, cy = 150, r = 118, gap = 3.4;
   const seg = (180 - gap * (N - 1)) / N;
-  const fill = Math.round(Math.max(0, Math.min(1, ratio)) * N);
+  let fill = Math.round(Math.max(0, Math.min(1, ratio)) * N);
+  if (ratio > 0 && fill === 0) fill = 1;
+  const on = ratio > .5 ? 'var(--green)' : ratio > .25 ? 'var(--orange)' : 'var(--red)';
   const P = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)];
   let out = '';
   for (let i = 0; i < N; i++) {
     const a0 = 180 - i * (seg + gap), a1 = a0 - seg;
     const [x0, y0] = P(a0), [x1, y1] = P(a1);
-    const hue = Math.round(i / (N - 1) * 140);
-    const col = i < fill ? `hsl(${hue} 78% 54%)` : 'var(--field)';
-    out += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="18" stroke-linecap="round" fill="none"/>`;
+    const d = `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    out += i < fill
+      ? `<path d="${d}" stroke="${on}" stroke-width="26" stroke-linecap="butt" fill="none"/>`
+      : `<path d="${d}" stroke="var(--ink)" stroke-opacity=".08" stroke-width="26" stroke-linecap="butt" fill="none"/>`;
   }
   return `<svg viewBox="0 0 300 165" aria-hidden="true">${out}</svg>`;
 }
 
 function viewLogin() {
+  const up = authMode === 'signup';
   return `
   <div class="auth-wrap">
     <div class="glass auth-card t-blue">
       <div class="auth-logo">${appIcon('lg')}</div>
       <h1 style="text-align:center;font-size:28px;margin-bottom:6px">Budget</h1>
-      <div class="sub" style="text-align:center;margin-bottom:22px">Connexion à ton espace cloud sécurisé</div>
+      <div class="sub" style="text-align:center;margin-bottom:20px">${up ? 'Crée ton espace cloud personnel' : 'Connexion à ton espace cloud sécurisé'}</div>
       ${cloudLoading ? '<div class="empty">Chargement en cours…</div>' : `
+        <div class="seg" style="max-width:none"><button type="button" class="${up ? '' : 'on'}" data-a="authMode" data-v="signin">Connexion</button><button type="button" class="${up ? 'on' : ''}" data-a="authMode" data-v="signup">Créer un compte</button></div>
         <form id="login_form">
           <div class="f"><label for="auth_email">Adresse e-mail</label><input id="auth_email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="ton.email@exemple.com" value="${esc(lastEmail)}" required></div>
-          <div class="f"><label for="auth_password">Mot de passe</label><input id="auth_password" type="password" autocomplete="current-password" placeholder="••••••••" required></div>
-          <button class="btn" type="submit">Se connecter</button>
+          <div class="f"><label for="auth_password">${up ? 'Choisis un mot de passe' : 'Mot de passe'}</label><input id="auth_password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? '8 caractères minimum' : '••••••••'}" ${up ? 'minlength="8"' : ''} required></div>
+          ${up ? '<div class="f"><label for="auth_password2">Confirme le mot de passe</label><input id="auth_password2" type="password" autocomplete="new-password" placeholder="••••••••" required></div>' : ''}
+          <button class="btn" type="submit">${up ? 'Créer mon compte' : 'Se connecter'}</button>
         </form>
-        ${authError ? `<div class="err-box">${esc(authError)}</div>` : `<div class="note" style="text-align:center;margin-top:14px">${esc(cloudStatus)}</div>`}
+        ${authError ? `<div class="err-box">${esc(authError)}</div>` : authInfo ? `<div class="ok-box">${esc(authInfo)}</div>` : `<div class="note" style="text-align:center;margin-top:14px">${up ? 'Chaque compte a ses propres données, synchronisées sur tous tes appareils.' : esc(cloudStatus)}</div>`}
       `}
     </div>
   </div>`;
@@ -1067,13 +1107,13 @@ const TABS = [['home', 'Aperçu'], ['exp', 'Dépenses'], ['plan', 'Plan'], ['sav
 function renderCore() {
   const nav = document.getElementById('nav'), sidebar = document.getElementById('sidebar');
   if (!currentUser || !cloudReady) {
-    nav.style.display = 'none'; sidebar.style.display = 'none';
+    nav.style.display = 'none'; sidebar.style.display = 'none'; document.querySelector('.shell').classList.add('no-side');
     document.getElementById('app').innerHTML = viewLogin();
     const lf = document.getElementById('login_form');
-    if (lf) lf.onsubmit = handleSignIn;
+    if (lf) lf.onsubmit = authMode === 'signup' ? handleSignUp : handleSignIn;
     return;
   }
-  nav.style.display = 'flex'; sidebar.style.display = '';
+  nav.style.display = 'flex'; sidebar.style.display = ''; document.querySelector('.shell').classList.remove('no-side');
   document.body.dataset.tab = ui.tab; applyTheme(S.settings.theme);
 
   if (!sidebar.dataset.built) {
@@ -1255,6 +1295,7 @@ document.addEventListener('click', e => {
     case 'undo': { e.stopPropagation(); const p = find(S.plans, id); S.expenses = S.expenses.filter(x => x.id !== p.expId); p.done = false; delete p.expId; save(); render(); break; }
     case 'setTheme': if (THEMES[v]) { S.settings.theme = v; save(); render(); toast('Thème « ' + THEMES[v].name + ' » activé'); } break;
     case 'cloudRefresh': pullFromSupabase().then(() => toast('Données actualisées ✓')); break;
+    case 'authMode': { const em = document.getElementById('auth_email'); if (em) lastEmail = em.value.trim(); authMode = v; authError = ''; authInfo = ''; render(); break; }
     case 'logout': handleSignOut(); break;
     case 'reset': if (confirm('Réinitialiser toutes les données dans Supabase ?')) { const curTheme = S.settings.theme; S = defaultState(); S.settings.theme = curTheme; save(); render(); toast('Données réinitialisées'); } break;
   }
