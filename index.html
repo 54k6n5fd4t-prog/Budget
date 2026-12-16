@@ -88,18 +88,21 @@ body[data-theme="verre"].is-dark{
 }
 
 *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background-color:#eef1fc;overscroll-behavior:none}
+@media (prefers-color-scheme:dark){html{background-color:#131830}}
 html,body{margin:0;min-height:100%;height:100%}
 body{
   font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,sans-serif;
   color:var(--ink);
-  background:radial-gradient(circle at 12% 0%,var(--bg1),transparent 55%),
-             radial-gradient(circle at 88% 12%,var(--bg2),transparent 55%),
-             linear-gradient(160deg,var(--bg1),var(--bg2) 52%,var(--bg3));
-  background-attachment:fixed;
+  background:transparent;
   -webkit-font-smoothing:antialiased;
   overscroll-behavior:none;
   transition:background .35s ease,color .25s ease;
 }
+#bgfx{position:fixed;inset:-60vh -60vw;z-index:-2;pointer-events:none;
+  background:radial-gradient(circle at 12% 30%,var(--bg1),transparent 55%),
+             radial-gradient(circle at 88% 35%,var(--bg2),transparent 55%),
+             linear-gradient(160deg,var(--bg1),var(--bg2) 52%,var(--bg3))}
 body::before,body::after{
   content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none;
   transition:background .6s ease,opacity .4s ease;
@@ -481,6 +484,27 @@ button,.item,.tile,.cchip,.tcard,.seg button{touch-action:manipulation}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #toast{opacity:0;transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s ease}
 #toast.show{opacity:1}
+#toast:not(.show){pointer-events:none}
+.trend{padding:16px 16px 12px}
+.tbs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end}
+.tb{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.tbc{position:relative;width:100%;height:110px;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.tbc i{display:block;width:42%;max-width:20px;border-radius:5px 5px 2px 2px;min-height:2px;transform-origin:bottom}
+.tbc i.inc,.tleg i.inc{background:var(--ink);opacity:.14}
+.tbc i.out,.tleg i.out{background:var(--accent)}
+.tbc i.out.over,.tleg i.out.over{background:var(--red)}
+.tb.sel .tbc i.out{background:var(--green)}
+.tb.sel .tbc i.out.over{background:var(--red)}
+.tbv{font-size:10.5px;font-weight:700;color:var(--ink2);height:13px;font-variant-numeric:tabular-nums}
+.tbl{font-size:11.5px;font-weight:700;color:var(--ink3);text-transform:capitalize}
+.tb.sel .tbl{color:var(--ink)}
+.tleg{display:flex;gap:14px;justify-content:center;margin-top:12px;font-size:11.5px;font-weight:650;color:var(--ink2);flex-wrap:wrap}
+.tleg span{display:flex;align-items:center;gap:6px}
+.tleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.qlabel{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:2px 2px 8px}
+.qchips{margin-bottom:14px}
+.cchip[data-q]{white-space:nowrap}
+.toast-act{margin-left:12px;border:0;background:var(--accent);color:#fff;font:inherit;font-weight:750;font-size:13px;padding:5px 12px;border-radius:99px;cursor:pointer}
 #ov{transition:opacity .28s ease,backdrop-filter .28s ease}
 #sheet .grab{position:relative}
 #sheet .grab::before{content:"";position:absolute;inset:-14px -48px}
@@ -538,6 +562,7 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
 </style>
 </head>
 <body data-tab="home" data-theme="verre">
+<div id="bgfx" aria-hidden="true"></div>
 <div id="splash" role="presentation">
   <div class="sp-wrap">
     <svg class="sp-icon" viewBox="0 0 200 200" aria-hidden="true">
@@ -583,8 +608,8 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (function(){
-const SUPABASE_URL = 'https://ehgvdxcjqxvgnyqsqqrd.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_dIdL7UiHote-WjJ07X--3w_8hPkJr8G';
+const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
 
 const THEMES = {
   verre:  { name:'Studio Pastel',     grad:'linear-gradient(135deg,#6c5ce7,#38bdf8)', meta:'#6c5ce7' },
@@ -646,7 +671,17 @@ function applyTheme(themeKey) {
   document.body.dataset.theme = key;
   const meta = document.getElementById('meta-theme');
   if (meta) meta.setAttribute('content', THEMES[key].meta);
+  syncEdge();
 }
+/* Le fond de la page (html) reprend la couleur du thème : le rebond de défilement ne montre plus de bord blanc/noir */
+function syncEdge() {
+  try {
+    const c = getComputedStyle(document.body).getPropertyValue('--bg2').trim();
+    if (c) document.documentElement.style.backgroundColor = c;
+  } catch (_) {}
+}
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTimeout(syncEdge, 30)); } catch (_) {}
+document.addEventListener('DOMContentLoaded', syncEdge);
 
 let sb = null, currentUser = null, cloudReady = false, cloudLoading = true;
 let cloudStatus = 'Initialisation…', authError = '', lastEmail = '';
@@ -817,11 +852,18 @@ const num = v => { const n = parseFloat(String(v).replace(/\s/g, '').replace(','
 const greet = () => { const h = new Date().getHours(); return h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir'; };
 
 let toastT;
-function toast(msg) {
+function toast(msg, action) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
+  t.textContent = msg;
+  if (action) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'toast-act'; b.textContent = action.label;
+    b.onclick = () => { t.classList.remove('show'); action.fn(); };
+    t.appendChild(b);
+  }
+  t.classList.add('show');
   clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove('show'), 2800);
+  toastT = setTimeout(() => t.classList.remove('show'), action ? 6000 : 2800);
 }
 
 const ui = { tab: 'home', month: thisM(), pmonth: addM(thisM(), 1), es: 'p', search: '', catFilter: 'all' };
@@ -921,6 +963,19 @@ function viewHome() {
     hint = m > thisM() ? 'Mois à venir' : (closedInfo ? 'Mois clôturé ✓' : 'Mois terminé');
     gl = m > thisM() ? 'Disponible' : 'Restant en fin de mois';
   }
+  let pace = '';
+  if (cur && s.income - s.fx > 0) {
+    const n2 = new Date(), dim2 = new Date(n2.getFullYear(), n2.getMonth() + 1, 0).getDate();
+    const spent = s.ex / (s.income - s.fx), elapsed = n2.getDate() / dim2;
+    pace = spent > elapsed + .1 ? ['p-red', 'Rythme soutenu ⚡'] : spent < elapsed - .1 ? ['p-green', 'Rythme léger 🍃'] : ['p-blue', 'Rythme régulier 👌'];
+  }
+  const trend = (() => {
+    const ms = [5, 4, 3, 2, 1, 0].map(k => addM(m, -k));
+    const data = ms.map(x => { const st = stats(x); return { m: x, out: st.fx + st.ex, inc: st.income }; });
+    const mx = Math.max(1, ...data.map(d => Math.max(d.out, d.inc)));
+    const bars = data.map(d => `<div class="tb ${d.m === m ? 'sel' : ''}"><div class="tbv">${d.out > 0 ? Math.round(d.out / 1000) + 'k' : ''}</div><div class="tbc"><i class="inc" style="height:${(d.inc / mx * 100).toFixed(1)}%"></i><i class="out ${d.out > d.inc ? 'over' : ''}" style="height:${(d.out / mx * 100).toFixed(1)}%"></i></div><div class="tbl">${mlabel(d.m).slice(0, 3)}</div></div>`).join('');
+    return `<div class="sec">Tendance · 6 mois</div><div class="glass trend"><div class="tbs">${bars}</div><div class="tleg"><span><i class="inc"></i>Disponible</span><span><i class="out"></i>Dépensé</span><span><i class="out over"></i>Dépassé</span></div></div>`;
+  })();
   const mood = s.reste < 0 ? 'Budget dépassé ⚠️' : ratio > .5 ? 'Tout va bien 🌿' : ratio > .25 ? 'Reste attentif ✨' : 'Budget serré 🔥';
   const pc = s.reste < 0 ? 'p-red' : ratio > .5 ? 'p-green' : ratio > .25 ? 'p-orange' : 'p-red';
   const gv = fmt(s.reste);
@@ -967,6 +1022,7 @@ function viewHome() {
       <div class="pills">
         <span class="pill ${pc}">${pct}% du disponible restant</span>
         <span class="pill p-blue">${hint}</span>
+        ${pace ? `<span class="pill ${pace[0]}">${pace[1]}</span>` : ''}
         ${s.rollover !== 0 ? `<span class="pill ${s.rollover > 0 ? 'p-green' : 'p-red'}">Report ${mlabel(prevM).split(' ')[0]} : ${s.rollover > 0 ? '+' : ''}${fmt(s.rollover)}</span>` : ''}
       </div>
     </div>
@@ -986,7 +1042,8 @@ function viewHome() {
       <div class="sec">Dernières dépenses</div>
       <div class="glass list">${recent || '<div class="empty">Ajoutez une dépense pour démarrer le suivi</div>'}</div>
     </div>
-  </div>`;
+  </div>
+  ${trend}`;
 }
 
 function viewExp() {
@@ -1074,6 +1131,24 @@ function viewSave() {
   </div>`;
 }
 
+async function exportCsv() {
+  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  const rows = [['Date', 'Type', 'Libellé', 'Catégorie', 'Montant']];
+  S.expenses.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(x => rows.push([x.date, 'Dépense', x.name, (CATS[x.cat] || CATS.autre)[0], -x.amount]));
+  S.fixed.forEach(x => rows.push([x.from + '-' + String(x.day).padStart(2, '0'), 'Charge fixe' + (x.active ? '' : ' (inactive)'), x.name, (CATS[x.cat] || CATS.autre)[0], -x.amount]));
+  S.savings.entries.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(x => rows.push([x.date, x.type === 'withdraw' ? 'Retrait épargne' : 'Épargne', x.note, 'Épargne', x.type === 'withdraw' ? -x.amount : x.amount]));
+  const csv = '\ufeff' + rows.map(r => r.map(q).join(';')).join('\r\n');
+  const name = 'budget-' + today() + '.csv';
+  const file = new File([csv], name, { type: 'text/csv' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Budget' }); return; }
+  } catch (err) { if (err && err.name === 'AbortError') return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast('Fichier CSV exporté ✓');
+}
+
 function viewSet() {
   const curTheme = S.settings.theme || 'verre';
   const themeCards = Object.entries(THEMES).map(([k, t]) => `<button type="button" class="tcard ${curTheme === k ? 'on' : ''}" data-a="setTheme" data-v="${k}"><span class="dot" style="background:${t.grad}"></span><span>${t.name}</span></button>`).join('');
@@ -1089,6 +1164,8 @@ function viewSet() {
     <div>
       <div class="sec">Compte & Cloud Supabase</div>
       <div class="glass t-blue" style="padding:18px"><div class="stat">☁️ Statut : ${esc(cloudStatus)}</div><div class="note" style="margin:6px 0 14px">Compte : <b>${esc(currentUser?.email || '')}</b></div><button class="btn sec2" data-a="cloudRefresh">Actualiser depuis Supabase</button><button class="btn danger" data-a="logout">Se déconnecter</button></div>
+      <div class="sec">Données</div>
+      <div class="glass t-teal" style="padding:18px"><div class="note" style="margin-bottom:12px">Exporte tes dépenses, charges fixes et mouvements d’épargne dans un fichier lisible par Excel.</div><button class="btn sec2" style="margin-top:0" data-a="exportCsv">Exporter en CSV</button></div>
       <div class="sec">Réinitialisation</div>
       <div class="glass" style="padding:18px"><button class="btn danger" style="margin-top:0" data-a="reset">Réinitialiser toutes les données</button></div>
     </div>
@@ -1157,8 +1234,8 @@ function closeSheet() { ov.classList.remove('open'); }
 ov.addEventListener('click', e => { if (e.target === ov) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ov.classList.contains('open')) closeSheet(); });
 
-function sheet(title, fields, onSave, extra) {
-  sh.innerHTML = `<div class="grab"></div><h2>${title}</h2><form id="sf">${fields.map(f => {
+function sheet(title, fields, onSave, extra, pre) {
+  sh.innerHTML = `<div class="grab"></div><h2>${title}</h2>${pre || ''}<form id="sf">${fields.map(f => {
     const inp = f.t === 'select'
       ? `<select id="fld_${f.k}" name="${f.k}">${f.o.map(([v, l]) => `<option value="${v}" ${v === f.v ? 'selected' : ''}>${l}</option>`).join('')}</select>`
       : `<input id="fld_${f.k}" name="${f.k}" type="${f.t === 'num' ? 'text' : f.t}" ${f.t === 'num' ? 'inputmode="decimal"' : ''} value="${esc(f.v == null ? '' : f.v)}" placeholder="${esc(f.p || '')}" ${f.t === 'number' ? 'inputmode="numeric" min="1" max="31"' : ''}>`;
@@ -1166,7 +1243,11 @@ function sheet(title, fields, onSave, extra) {
   }).join('')}<button class="btn" type="submit">Enregistrer</button>${extra ? `<button class="btn danger" type="button" id="sx">${extra.label}</button>` : ''}<button class="btn sec2" type="button" id="sc">Annuler</button></form>`;
   ov.classList.add('open');
   document.getElementById('sc').onclick = closeSheet;
-  if (extra) document.getElementById('sx').onclick = () => { extra.fn(); save(); closeSheet(); render(); };
+  if (extra) document.getElementById('sx').onclick = () => {
+    const snap = JSON.stringify(S);
+    extra.fn(); save(); closeSheet(); render();
+    toast('Supprimé', { label: 'Annuler', fn: () => { S = normalizeState(JSON.parse(snap)); save(); render(); toast('Suppression annulée ✓'); } });
+  };
   document.getElementById('sf').onsubmit = e => {
     e.preventDefault(); const o = {}; new FormData(e.target).forEach((v, k) => o[k] = v);
     if (onSave(o) === false) return; save(); closeSheet(); render();
@@ -1207,8 +1288,19 @@ function sSavingEntry(type, existing) {
 const sSavingGoal = () => sheet('Objectif d’épargne', [{ k: 'goal', l: 'Montant cible (0 = sans objectif)', t: 'num', v: S.savings.goal || 0, p: '1000000' }], o => { S.savings.goal = Math.max(0, num(o.goal)); });
 const catOpts = Object.entries(CATS).map(([k, v]) => [k, v[1] + ' ' + v[0]]);
 
+function frequentExp() {
+  const map = {};
+  S.expenses.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(x => {
+    const k = x.name.trim().toLowerCase(); if (!k) return;
+    const r = map[k] || (map[k] = { name: x.name, n: 0 }); r.n++; r.amount = x.amount; r.cat = x.cat;
+  });
+  return Object.values(map).sort((a, b) => b.n - a.n).slice(0, 6);
+}
+
 function sExp(e) {
   const isNew = !e; e = e || { date: today(), cat: 'alimentation' };
+  const fq = isNew ? frequentExp() : [];
+  const pre = fq.length ? `<div class="qlabel">Dépenses fréquentes</div><div class="cat-chips qchips">${fq.map((f, i) => `<button type="button" class="cchip" data-q="${i}">${(CATS[f.cat] || CATS.autre)[1]} ${esc(f.name)} · ${fmt(f.amount)}</button>`).join('')}</div>` : '';
   sheet(isNew ? 'Nouvelle dépense' : 'Modifier la dépense', [
     { k: 'amount', l: 'Montant', t: 'num', v: e.amount || '', p: '0' },
     { k: 'name', l: 'Libellé', t: 'text', v: e.name || '', p: 'Ex. Marché, carburant…' },
@@ -1218,7 +1310,13 @@ function sExp(e) {
     const a = num(o.amount); if (a <= 0 || !o.date) return false;
     const r = { amount: a, name: o.name.trim() || CATS[o.cat][0], date: o.date, cat: o.cat };
     if (isNew) S.expenses.push(Object.assign({ id: uid() }, r)); else Object.assign(e, r);
-  }, isNew ? null : { label: 'Supprimer', fn: () => { S.expenses = S.expenses.filter(x => x.id !== e.id); S.plans.forEach(p => { if (p.expId === e.id) { p.done = false; delete p.expId; } }); } });
+  }, isNew ? null : { label: 'Supprimer', fn: () => { S.expenses = S.expenses.filter(x => x.id !== e.id); S.plans.forEach(p => { if (p.expId === e.id) { p.done = false; delete p.expId; } }); } }, pre);
+  document.querySelectorAll('#sheet [data-q]').forEach(b => b.onclick = () => {
+    const f = fq[+b.dataset.q];
+    document.getElementById('fld_amount').value = f.amount;
+    document.getElementById('fld_name').value = f.name;
+    if (CATS[f.cat]) document.getElementById('fld_cat').value = f.cat;
+  });
 }
 
 function sFixed(f) {
@@ -1296,6 +1394,7 @@ document.addEventListener('click', e => {
     case 'setTheme': if (THEMES[v]) { S.settings.theme = v; save(); render(); toast('Thème « ' + THEMES[v].name + ' » activé'); } break;
     case 'cloudRefresh': pullFromSupabase().then(() => toast('Données actualisées ✓')); break;
     case 'authMode': { const em = document.getElementById('auth_email'); if (em) lastEmail = em.value.trim(); authMode = v; authError = ''; authInfo = ''; render(); break; }
+    case 'exportCsv': exportCsv(); break;
     case 'logout': handleSignOut(); break;
     case 'reset': if (confirm('Réinitialiser toutes les données dans Supabase ?')) { const curTheme = S.settings.theme; S = defaultState(); S.settings.theme = curTheme; save(); render(); toast('Données réinitialisées'); } break;
   }
