@@ -608,8 +608,8 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (function(){
-const SUPABASE_URL = 'https://ehgvdxcjqxvgnyqsqqrd.supabase.co/';
-const SUPABASE_ANON_KEY = 'sb_publishable_dIdL7UiHote-WjJ07X--3w_8hPkJr8G';
+const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
 
 const THEMES = {
   verre:  { name:'Studio Pastel',     grad:'linear-gradient(135deg,#6c5ce7,#38bdf8)', meta:'#6c5ce7' },
@@ -686,6 +686,7 @@ document.addEventListener('DOMContentLoaded', syncEdge);
 let sb = null, currentUser = null, cloudReady = false, cloudLoading = true;
 let cloudStatus = 'Initialisation…', authError = '', lastEmail = '';
 let authMode = 'signin', authInfo = '';
+let dirty = false;
 let syncState = 'ok', syncTimer = null, syncBusy = false, syncQueued = false;
 
 const isConfigured = () => Boolean(
@@ -719,6 +720,8 @@ function initSupabase() {
 }
 
 async function onSessionChange(session) {
+  /* Même utilisateur déjà chargé (rafraîchissement du jeton, retour sur l'app) : on garde les données locales */
+  if (session && session.user && currentUser && session.user.id === currentUser.id && cloudReady) { currentUser = session.user; return; }
   currentUser = (session && session.user) ? session.user : null;
   cloudReady = false;
   if (!currentUser) {
@@ -731,6 +734,7 @@ async function onSessionChange(session) {
 
 async function pullFromSupabase() {
   if (!sb || !currentUser) return;
+  if (dirty && cloudReady) { clearTimeout(syncTimer); await pushToSupabase(); }
   syncState = 'busy';
   try {
     const { data, error } = await sb.from('budget_data').select('state').eq('user_id', currentUser.id).maybeSingle();
@@ -754,6 +758,7 @@ async function pullFromSupabase() {
 function save() {
   applyTheme(S.settings.theme);
   if (!cloudReady || !sb || !currentUser) return;
+  dirty = true;
   syncState = 'busy'; cloudStatus = 'Synchronisation…';
   clearTimeout(syncTimer);
   syncTimer = setTimeout(pushToSupabase, 550);
@@ -766,6 +771,7 @@ async function pushToSupabase() {
   try {
     const { error } = await sb.from('budget_data').upsert({ user_id: currentUser.id, state: S, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
     if (error) throw error;
+    if (!syncQueued) dirty = false;
     syncState = 'ok'; cloudStatus = 'Synchronisé';
   } catch (err) {
     syncState = 'err'; cloudStatus = 'Erreur sync : ' + (err.message || 'réseau'); toast('Échec de la synchronisation cloud');
@@ -1366,7 +1372,10 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-a]');
   if (!t) return;
   const a = t.dataset.a, id = t.dataset.id, v = t.dataset.v;
-  if (a === 'togFixed') { e.stopPropagation(); const f = find(S.fixed, id); f.active = !f.active; t.classList.toggle('on', f.active); save(); setTimeout(render, 260); return; }
+  if (a === 'togFixed') { e.stopPropagation(); const f = find(S.fixed, id); f.active = !f.active; t.classList.toggle('on', f.active); save();
+    const amt = t.closest('.item')?.querySelector('.amt'); if (amt) amt.style.opacity = f.active ? '' : '.4';
+    const tv = document.querySelector('#app .tile .v'); if (tv && ui.tab === 'exp' && ui.es === 'f') tv.textContent = fmt(sum(fixedFor(ui.month)));
+    clearTimeout(window.__togT); window.__togT = setTimeout(render, 260); return; }
   switch (a) {
     case 'tab': { const changed = ui.tab !== v; ui.tab = v; document.querySelector('.main-col')?.scrollTo(0, 0); window.scrollTo(0, 0); animNext = changed ? 'tab' : null; render(); break; }
     case 'mprev': ui.month = addM(ui.month, -1); animNext = 'prev'; render(); break;
