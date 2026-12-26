@@ -60,8 +60,9 @@ body[data-theme="sunset"]{
   --accent:#ea580c;--accent2:#ec4899;--o1:#fb923c;--o2:#f472b6;
   --grad-hero:linear-gradient(135deg,#ea580c 0%,#ec4899 100%);
 }
-body[data-theme="nuit"],
+body[data-theme="nuit"],body[data-theme="graphite"],body[data-theme="aurore"],body[data-theme="bordeaux"],
 body[data-theme="verre"].is-dark{
+  color-scheme:dark;
   --bg1:#0c1021;--bg2:#131830;--bg3:#0b1724;
   --ink:#f3f5fc;--ink2:rgba(243,245,252,.68);--ink3:rgba(243,245,252,.42);
   --surface:rgba(24,30,54,.76);--surface2:rgba(31,39,68,.94);
@@ -71,6 +72,69 @@ body[data-theme="verre"].is-dark{
   --field:rgba(255,255,255,.08);
   --accent:#818cf8;--accent2:#38bdf8;--o1:#4f46e5;--o2:#0ea5e9;
   --orb1-op:.24;--orb2-op:.18;--glass-inset:rgba(255,255,255,.09);
+}
+
+/* Thèmes clairs supplémentaires */
+body[data-theme="sakura"]{
+  --bg1:#fff0f5;--bg2:#fdeaf4;--bg3:#fff4ee;
+  --ink:#2a1420;--ink2:rgba(42,20,32,.66);--ink3:rgba(42,20,32,.40);
+  --surface:rgba(255,255,255,.80);--surface2:rgba(255,255,255,.96);
+  --edge:rgba(219,39,119,.14);--edge2:rgba(219,39,119,.07);
+  --field:rgba(219,39,119,.07);
+  --accent:#db2777;--accent2:#fb7185;--o1:#f472b6;--o2:#fda4af;
+  --grad-hero:linear-gradient(135deg,#db2777 0%,#fb7185 100%);
+}
+body[data-theme="menthe"]{
+  --bg1:#e6faf3;--bg2:#eafbf6;--bg3:#e3f6fb;
+  --ink:#0c2a24;--ink2:rgba(12,42,36,.66);--ink3:rgba(12,42,36,.40);
+  --surface:rgba(255,255,255,.80);--surface2:rgba(255,255,255,.96);
+  --edge:rgba(13,148,136,.15);--edge2:rgba(13,148,136,.07);
+  --field:rgba(13,148,136,.08);
+  --accent:#0d9488;--accent2:#22d3ee;--o1:#2dd4bf;--o2:#67e8f9;
+  --grad-hero:linear-gradient(135deg,#0d9488 0%,#22d3ee 100%);
+}
+body[data-theme="ambre"]{
+  --bg1:#fff8e1;--bg2:#fff3df;--bg3:#fdf6e8;
+  --ink:#2b2008;--ink2:rgba(43,32,8,.66);--ink3:rgba(43,32,8,.40);
+  --surface:rgba(255,255,255,.80);--surface2:rgba(255,255,255,.96);
+  --edge:rgba(202,138,4,.18);--edge2:rgba(202,138,4,.08);
+  --field:rgba(202,138,4,.09);
+  --accent:#b45309;--accent2:#f59e0b;--o1:#fbbf24;--o2:#fb923c;
+  --grad-hero:linear-gradient(135deg,#d97706 0%,#facc15 100%);
+}
+body[data-theme="lavande"]{
+  --bg1:#f3effe;--bg2:#efe9fb;--bg3:#f6edfa;
+  --ink:#1e1633;--ink2:rgba(30,22,51,.66);--ink3:rgba(30,22,51,.40);
+  --surface:rgba(255,255,255,.80);--surface2:rgba(255,255,255,.96);
+  --edge:rgba(147,51,234,.14);--edge2:rgba(147,51,234,.07);
+  --field:rgba(147,51,234,.08);
+  --accent:#9333ea;--accent2:#c084fc;--o1:#c084fc;--o2:#f0abfc;
+  --grad-hero:linear-gradient(135deg,#9333ea 0%,#e879f9 100%);
+}
+/* Thèmes sombres supplémentaires (base partagée avec « Nuit ») */
+body[data-theme="graphite"]{
+  --bg1:#050506;--bg2:#0a0a0c;--bg3:#101014;
+  --surface:rgba(28,28,32,.80);--surface2:rgba(38,38,44,.95);
+  --edge:rgba(255,255,255,.13);--edge2:rgba(255,255,255,.07);
+  --accent:#e5e7eb;--accent2:#60a5fa;--o1:#475569;--o2:#334155;
+  --orb1-op:.20;--orb2-op:.14;
+  --grad-hero:linear-gradient(135deg,#3f3f46 0%,#71717a 100%);
+}
+body[data-theme="aurore"]{
+  --bg1:#06161a;--bg2:#0a1d22;--bg3:#130d27;
+  --surface:rgba(14,36,42,.76);--surface2:rgba(20,48,56,.94);
+  --edge:rgba(94,234,212,.18);
+  --accent:#2dd4bf;--accent2:#a78bfa;--o1:#14b8a6;--o2:#8b5cf6;
+  --orb1-op:.30;--orb2-op:.26;
+  --grad-hero:linear-gradient(135deg,#0d9488 0%,#7c3aed 100%);
+}
+body[data-theme="bordeaux"]{
+  --bg1:#180910;--bg2:#220d17;--bg3:#150b1a;
+  --surface:rgba(48,18,32,.76);--surface2:rgba(62,24,42,.94);
+  --edge:rgba(251,113,133,.18);
+  --accent:#fb7185;--accent2:#f59e0b;--o1:#be123c;--o2:#9a3412;
+  --orb1-op:.30;--orb2-op:.22;
+  --grad-hero:linear-gradient(135deg,#be123c 0%,#f97316 100%);
 }
 
 @media (prefers-color-scheme:dark){
@@ -104,11 +168,13 @@ body{
              radial-gradient(circle at 88% 35%,var(--bg2),transparent 55%),
              linear-gradient(160deg,var(--bg1),var(--bg2) 52%,var(--bg3))}
 body::before,body::after{
-  content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none;
-  transition:background .6s ease,opacity .4s ease;
+  content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;
+  transition:opacity .4s ease;transform:translateZ(0);
 }
-body::before{width:420px;height:420px;background:var(--o1);top:-140px;left:-120px;opacity:var(--orb1-op)}
-body::after{width:460px;height:460px;background:var(--o2);bottom:-140px;right:-140px;opacity:var(--orb2-op)}
+/* dégradés radiaux au lieu d'un flou 90px : même rendu, bien moins coûteux sur iPhone */
+body::before{width:760px;height:760px;background:radial-gradient(circle,var(--o1) 0%,transparent 64%);top:-330px;left:-300px;opacity:var(--orb1-op)}
+body::after{width:820px;height:820px;background:radial-gradient(circle,var(--o2) 0%,transparent 64%);bottom:-340px;right:-340px;opacity:var(--orb2-op)}
+.list .item{content-visibility:auto;contain-intrinsic-size:auto 68px}
 
 /* Plein écran & Shell adaptatif Mobile / PC */
 .shell{
@@ -617,15 +683,22 @@ nav.mobile-nav button.on svg{transform:translateY(-1px) scale(1.12)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script>
 (function(){
-const SUPABASE_URL = 'https://ehgvdxcjqxvgnyqsqqrd.supabase.co/';
-const SUPABASE_ANON_KEY = 'sb_publishable_dIdL7UiHote-WjJ07X--3w_8hPkJr8G';
+const SUPABASE_URL = 'https://VOTRE-PROJET.supabase.co';
+const SUPABASE_ANON_KEY = 'VOTRE-CLE-PUBLIQUE-ANON';
 
 const THEMES = {
   verre:  { name:'Studio Pastel',     grad:'linear-gradient(135deg,#6c5ce7,#38bdf8)', meta:'#6c5ce7' },
   ocean:  { name:'Océan',             grad:'linear-gradient(135deg,#0284c7,#14b8a6)', meta:'#0284c7' },
   foret:  { name:'Forêt',             grad:'linear-gradient(135deg,#2d6a4f,#52b788)', meta:'#2d6a4f' },
   sunset: { name:'Coucher de soleil', grad:'linear-gradient(135deg,#ea580c,#ec4899)', meta:'#ea580c' },
-  nuit:   { name:'Nuit',              grad:'linear-gradient(135deg,#312e81,#0f172a)', meta:'#0c1021' }
+  nuit:   { name:'Nuit',              grad:'linear-gradient(135deg,#312e81,#0f172a)', meta:'#0c1021' },
+  sakura: { name:'Sakura',            grad:'linear-gradient(135deg,#db2777,#fb7185)', meta:'#db2777' },
+  menthe: { name:'Menthe',            grad:'linear-gradient(135deg,#0d9488,#22d3ee)', meta:'#0d9488' },
+  ambre:  { name:'Ambre',             grad:'linear-gradient(135deg,#d97706,#facc15)', meta:'#d97706' },
+  lavande:{ name:'Lavande',           grad:'linear-gradient(135deg,#9333ea,#e879f9)', meta:'#9333ea' },
+  graphite:{name:'Graphite',          grad:'linear-gradient(135deg,#18181b,#52525b)', meta:'#050506' },
+  aurore: { name:'Aurore',            grad:'linear-gradient(135deg,#0d9488,#7c3aed)', meta:'#06161a' },
+  bordeaux:{name:'Bordeaux',          grad:'linear-gradient(135deg,#be123c,#f97316)', meta:'#180910' }
 };
 
 const appIcon = p => `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="${p}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2430"/><stop offset="1" stop-color="#0a0c12"/></linearGradient><linearGradient id="${p}ring" x1="0.8" y1="0.05" x2="0.1" y2="0.95"><stop offset="0" stop-color="#ffc442"/><stop offset=".5" stop-color="#ff9614"/><stop offset="1" stop-color="#ff375f"/></linearGradient></defs><rect width="200" height="200" fill="url(#${p}bg)"/><circle cx="100" cy="100" r="50.6" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="23"/><circle cx="100" cy="100" r="50.6" fill="none" stroke="url(#${p}ring)" stroke-width="23" stroke-linecap="round" pathLength="100" stroke-dasharray="83.33 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="9" fill="#fff"/></svg>`;
@@ -675,8 +748,11 @@ function normalizeState(raw) {
   };
 }
 
+let lastThemeKey = '';
 function applyTheme(themeKey) {
   const key = THEMES[themeKey] ? themeKey : 'verre';
+  if (key === lastThemeKey) return;
+  lastThemeKey = key;
   document.body.dataset.theme = key;
   const meta = document.getElementById('meta-theme');
   if (meta) meta.setAttribute('content', THEMES[key].meta);
@@ -706,8 +782,29 @@ const isConfigured = () => Boolean(
   !SUPABASE_ANON_KEY.includes('VOTRE-CLE')
 );
 
+function bootOffline() {
+  try {
+    const u = JSON.parse(lsGet('bg_last_user') || 'null');
+    const c = u && u.id ? cacheRead(u.id) : null;
+    if (!c) return false;
+    currentUser = { id: u.id, email: u.email };
+    S = normalizeState(c.state); dirty = !!c.dirty;
+    cloudReady = true; cloudLoading = false; syncState = 'err'; cloudStatus = 'Hors ligne · données locales';
+    applyTheme(S.settings.theme); render();
+    return true;
+  } catch (_) { return false; }
+}
+function loadSupabaseLib() {
+  if (window.supabase || document.getElementById('sbjs')) return;
+  const sc = document.createElement('script'); sc.id = 'sbjs';
+  sc.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  sc.onload = () => { if (!sb) initSupabase(); };
+  sc.onerror = () => { sc.remove(); };
+  document.head.appendChild(sc);
+}
 function initSupabase() {
   if (!isConfigured()) {
+    if (!window.supabase && bootOffline()) return;
     cloudStatus = 'Configure SUPABASE_URL et SUPABASE_ANON_KEY dans index.html';
     cloudLoading = false;
     render();
@@ -723,6 +820,7 @@ function initSupabase() {
     setTimeout(() => onSessionChange(session), 0);
   });
   sb.auth.getSession().then(({ data, error }) => {
+    if ((error || !data.session) && !navigator.onLine && bootOffline()) return;
     if (error) { cloudStatus = 'Erreur de session : ' + error.message; cloudLoading = false; render(); return; }
     onSessionChange(data.session);
   });
@@ -737,6 +835,7 @@ async function onSessionChange(session) {
     S = defaultState(); applyTheme('verre'); cloudLoading = false;
     cloudStatus = 'Connecte-toi avec ton compte Supabase'; render(); return;
   }
+  lsSet('bg_last_user', JSON.stringify({ id: currentUser.id, email: currentUser.email }));
   authError = ''; cloudLoading = true; cloudStatus = 'Chargement du budget…'; render();
   await pullFromSupabase();
 }
@@ -744,46 +843,81 @@ async function onSessionChange(session) {
 async function pullFromSupabase() {
   if (!sb || !currentUser) return;
   if (dirty && cloudReady) { clearTimeout(syncTimer); await pushToSupabase(); }
-  syncState = 'busy';
+  syncState = 'busy'; let pushAfter = false;
   try {
-    const { data, error } = await sb.from('budget_data').select('state').eq('user_id', currentUser.id).maybeSingle();
+    const { data, error } = await sb.from('budget_data').select('state,updated_at').eq('user_id', currentUser.id).maybeSingle();
     if (error) throw error;
-    if (data && data.state) {
-      S = normalizeState(data.state); cloudStatus = 'Synchronisé';
+    const cache = cacheRead(currentUser.id);
+    if (cache && cache.dirty) {
+      /* modifications faites hors ligne et pas encore envoyées : elles priment */
+      S = normalizeState(cache.state); dirty = true; pushAfter = true; cloudStatus = 'Synchronisation…';
+    } else if (data && data.state) {
+      S = normalizeState(data.state); cloudStatus = 'Synchronisé'; dirty = false;
+      lastRemote = data.updated_at ? Date.parse(data.updated_at) : 0;
     } else {
       S = defaultState();
       const { error: upErr } = await sb.from('budget_data').upsert({ user_id: currentUser.id, state: S, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
       if (upErr) throw upErr;
       cloudStatus = 'Espace cloud créé'; toast('Bienvenue ! Ton espace est prêt ✨');
     }
-    applyTheme(S.settings.theme); cloudReady = true; syncState = 'ok';
+    applyTheme(S.settings.theme); cloudReady = true; syncState = 'ok'; cacheWrite();
   } catch (err) {
-    syncState = 'err'; cloudStatus = 'Erreur : ' + (err.message || 'impossible de charger les données'); toast(cloudStatus);
+    const cache = currentUser ? cacheRead(currentUser.id) : null;
+    if (cache) {
+      S = normalizeState(cache.state); dirty = !!cache.dirty; cloudReady = true;
+      applyTheme(S.settings.theme); syncState = 'err'; cloudStatus = 'Hors ligne · données locales';
+      toast('Connexion indisponible : données locales chargées');
+    } else {
+      syncState = 'err'; cloudStatus = 'Erreur : ' + (err.message || 'impossible de charger les données'); toast(cloudStatus);
+    }
   } finally {
     cloudLoading = false; render();
+    if (pushAfter) save();
   }
 }
 
+/* ---- Cache local : l'app reste utilisable hors ligne, tout est renvoyé au retour du réseau ---- */
+const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (_) {} };
+const cacheKey = id => 'bg_cache_' + id;
+let lastRemote = 0, retryN = 0, retryT = null, lastCheck = 0;
+function cacheWrite() { if (currentUser) lsSet(cacheKey(currentUser.id), JSON.stringify({ state: S, dirty, ts: Date.now() })); }
+function cacheRead(id) { try { const c = JSON.parse(lsGet(cacheKey(id)) || 'null'); return c && c.state ? c : null; } catch (_) { return null; } }
+function paintSync() {
+  const dot = document.getElementById('sync-dot'), txt = document.getElementById('sync-txt');
+  if (dot) dot.className = 'sync-dot' + (syncState === 'busy' ? ' busy' : syncState === 'err' ? ' err' : '');
+  if (txt) txt.textContent = cloudStatus;
+}
+const OFFLINE_MSG = 'Hors ligne · enregistré sur l’appareil';
 function save() {
   applyTheme(S.settings.theme);
-  if (!cloudReady || !sb || !currentUser) return;
-  dirty = true;
-  syncState = 'busy'; cloudStatus = 'Synchronisation…';
+  statsMemo.clear();
+  if (!cloudReady || !currentUser) return;
+  dirty = true; cacheWrite();
+  if (!sb || !navigator.onLine) { syncState = 'err'; cloudStatus = OFFLINE_MSG; paintSync(); return; }
+  syncState = 'busy'; cloudStatus = 'Synchronisation…'; paintSync();
   clearTimeout(syncTimer);
   syncTimer = setTimeout(pushToSupabase, 550);
 }
 
 async function pushToSupabase() {
   if (!cloudReady || !sb || !currentUser) return;
+  if (!navigator.onLine) { syncState = 'err'; cloudStatus = OFFLINE_MSG; paintSync(); return; }
   if (syncBusy) { syncQueued = true; return; }
   syncBusy = true; syncQueued = false;
   try {
-    const { error } = await sb.from('budget_data').upsert({ user_id: currentUser.id, state: S, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    const ts = new Date().toISOString();
+    const { error } = await sb.from('budget_data').upsert({ user_id: currentUser.id, state: S, updated_at: ts }, { onConflict: 'user_id' });
     if (error) throw error;
     if (!syncQueued) dirty = false;
+    lastRemote = Date.parse(ts); cacheWrite(); retryN = 0;
     syncState = 'ok'; cloudStatus = 'Synchronisé';
   } catch (err) {
-    syncState = 'err'; cloudStatus = 'Erreur sync : ' + (err.message || 'réseau'); toast('Échec de la synchronisation cloud');
+    syncState = 'err'; cloudStatus = 'Erreur sync : ' + (err.message || 'réseau');
+    if (retryN === 0) toast('Synchronisation en attente, nouvelle tentative automatique');
+    retryN++; clearTimeout(retryT);
+    retryT = setTimeout(() => { if (dirty) pushToSupabase(); }, Math.min(60000, 4000 * Math.pow(2, retryN)));
   } finally {
     syncBusy = false;
     if (syncQueued) { syncQueued = false; save(); } else updateSyncIndicators();
@@ -842,6 +976,7 @@ async function handleSignUp(e) {
 }
 
 async function handleSignOut() {
+  lsDel('bg_last_user');
   if (!sb) return;
   authError = '';
   const { error } = await sb.auth.signOut({ scope: 'local' });
@@ -889,12 +1024,15 @@ const baseIncomeFor = m => S.incomes[m] != null ? S.incomes[m] : S.settings.base
 const rolloverFor = m => Number(S.rollovers[m] || 0);
 const sum = a => a.reduce((t, x) => t + x.amount, 0);
 
+const statsMemo = new Map();
 function stats(m) {
+  if (statsMemo.has(m)) return statsMemo.get(m);
   const baseIncome = baseIncomeFor(m), rollover = rolloverFor(m), totalAvailable = baseIncome + rollover;
   const fx = sum(fixedFor(m)), ex = sum(expFor(m));
   const planned = sum(S.plans.filter(p => p.month === m && !p.done));
   const reste = totalAvailable - fx - ex, projete = reste - planned;
-  return { baseIncome, rollover, income: totalAvailable, fx, ex, planned, reste, projete };
+  const r = { baseIncome, rollover, income: totalAvailable, fx, ex, planned, reste, projete };
+  statsMemo.set(m, r); return r;
 }
 
 const savingsTotal = () => S.savings.entries.reduce((acc, item) => acc + (item.type === 'withdraw' ? -item.amount : item.amount), 0);
@@ -1197,6 +1335,7 @@ const ICONS = {
 const TABS = [['home', 'Aperçu'], ['exp', 'Dépenses'], ['plan', 'Plan'], ['save', 'Épargne'], ['set', 'Réglages']];
 
 function renderCore() {
+  statsMemo.clear();
   const nav = document.getElementById('nav'), sidebar = document.getElementById('sidebar');
   if (!currentUser || !cloudReady) {
     nav.style.display = 'none'; sidebar.style.display = 'none'; document.querySelector('.shell').classList.add('no-side');
@@ -1526,6 +1665,40 @@ appEl.addEventListener('touchend', e => {
   animNext = next ? 'next' : 'prev'; render();
 });
 
+async function refreshIfNewer(force) {
+  if (!sb || !currentUser || !cloudReady || dirty || syncBusy || !navigator.onLine) return;
+  if (ov.classList.contains('open')) return;
+  if (!force && Date.now() - lastCheck < 20000) return;
+  lastCheck = Date.now();
+  try {
+    const head = await sb.from('budget_data').select('updated_at').eq('user_id', currentUser.id).maybeSingle();
+    if (head.error || !head.data || !head.data.updated_at) return;
+    if (Date.parse(head.data.updated_at) <= lastRemote) return;
+    const r = await sb.from('budget_data').select('state,updated_at').eq('user_id', currentUser.id).maybeSingle();
+    if (r.error || !r.data || !r.data.state || dirty || ov.classList.contains('open')) return;
+    S = normalizeState(r.data.state); lastRemote = Date.parse(r.data.updated_at); cacheWrite();
+    lastThemeKey = ''; applyTheme(S.settings.theme); render();
+    toast('Données mises à jour depuis le cloud ☁️');
+  } catch (_) {}
+}
+window.addEventListener('online', () => {
+  if (!sb && !window.supabase) loadSupabaseLib();
+  if (!currentUser || !cloudReady) return;
+  if (dirty) { retryN = 0; save(); } else { syncState = 'ok'; cloudStatus = 'Synchronisé'; paintSync(); refreshIfNewer(true); }
+});
+window.addEventListener('offline', () => {
+  if (!currentUser || !cloudReady) return;
+  syncState = 'err'; cloudStatus = OFFLINE_MSG; paintSync();
+  toast('Hors ligne : tes données restent sur l’appareil');
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { if (dirty && cloudReady) { clearTimeout(syncTimer); pushToSupabase(); } }
+  else refreshIfNewer();
+});
+window.addEventListener('pagehide', () => { if (dirty && cloudReady) { cacheWrite(); pushToSupabase(); } });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSupabase); else initSupabase();
 })();
 </script>
